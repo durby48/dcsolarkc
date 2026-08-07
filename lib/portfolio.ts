@@ -14,16 +14,24 @@ export type ServedCity = CityStats & {
 };
 
 /**
- * Markets we serve but have no completed job in yet. These get a page with no
- * counts — an honest "we work here", not a fabricated record. When a job in one
- * of these completes, the aggregator picks it up automatically and the counts
- * appear; the entry here is then redundant but harmless.
+ * The canonical roster of cities that get a service-area page.
+ *
+ * This is an editorial list, deliberately independent of the job data. Every
+ * city we serve belongs here — including ones with completed work, which get
+ * their counts merged in from data/portfolio.json.
+ *
+ * Why the duplication: if the roster were derived from completed jobs alone, a
+ * city's page would appear and disappear as its jobs change stage. Osawatomie
+ * did exactly that — it had a completed job on 2026-08-06 and none the next
+ * day, which silently deleted a live URL. Pages that 404 after being indexed
+ * are worse than pages that never existed, so the roster stays stable and only
+ * the numbers move.
  *
  * Ordered roughly by distance from Lee's Summit, because `nearbyCities()` reads
  * this order when suggesting other areas — the top of the list should be the
  * places a Lee's Summit crew reaches soonest.
  */
-const TARGET_CITIES: Array<{ city: string; state: string; slug: string }> = [
+const SERVICE_AREA_CITIES: Array<{ city: string; state: string; slug: string }> = [
   // Jackson County and the immediate eastern metro — closest to base.
   { city: "Lee's Summit", state: "MO", slug: "lees-summit" },
   { city: "Greenwood", state: "MO", slug: "greenwood" },
@@ -38,7 +46,12 @@ const TARGET_CITIES: Array<{ city: string; state: string; slug: string }> = [
   { city: "Buckner", state: "MO", slug: "buckner" },
   { city: "Oak Grove", state: "MO", slug: "oak-grove" },
   { city: "Liberty", state: "MO", slug: "liberty" },
+  { city: "Parkville", state: "MO", slug: "parkville" },
   { city: "Trimble", state: "MO", slug: "trimble" },
+  // Missouri cities with completed work — counts merge in from the job data.
+  { city: "Kansas City", state: "MO", slug: "kansas-city" },
+  { city: "Gladstone", state: "MO", slug: "gladstone" },
+  { city: "Harrisonville", state: "MO", slug: "harrisonville" },
   // Johnson County, Kansas — across the state line, still metro.
   { city: "Leawood", state: "KS", slug: "leawood" },
   { city: "Overland Park", state: "KS", slug: "overland-park" },
@@ -47,6 +60,10 @@ const TARGET_CITIES: Array<{ city: string; state: string; slug: string }> = [
   { city: "Eudora", state: "KS", slug: "eudora" },
   { city: "Leavenworth", state: "KS", slug: "leavenworth" },
   // Outlying Kansas markets we travel for.
+  { city: "Lawrence", state: "KS", slug: "lawrence" },
+  { city: "Osawatomie", state: "KS", slug: "osawatomie" },
+  { city: "Salina", state: "KS", slug: "salina" },
+  { city: "Wichita", state: "KS", slug: "wichita" },
   { city: "Oberlin", state: "KS", slug: "oberlin" },
 ];
 
@@ -57,8 +74,12 @@ export const portfolioTotals = portfolio.totals as {
 
 export const portfolioGeneratedAt = portfolio.generatedAt as string;
 
-/** Completed jobs whose address had no parseable city — see handoff §6. */
-export const unparsedJobNumbers = portfolio.unparsedJobNumbers as string[];
+/**
+ * How many completed jobs had an address the aggregator couldn't resolve to a
+ * city. Their panels are missing from the totals above. The job numbers stay
+ * out of this repo on purpose — run `npm run portfolio` to see which ones.
+ */
+export const unparsedCount = portfolio.unparsedCount as number;
 
 /** Cities with at least one completed project, ranked by panels installed. */
 export const completedCities: CityStats[] = portfolio.cities as CityStats[];
@@ -69,11 +90,26 @@ export const completedCities: CityStats[] = portfolio.cities as CityStats[];
  * with its real counts.
  */
 export const servedCities: ServedCity[] = [
+  // Completed-work cities lead, ranked by panels installed — they have proof
+  // behind them. The rest of the roster follows in editorial order.
   ...completedCities.map((c) => ({ ...c, hasCompletedWork: true })),
-  ...TARGET_CITIES.filter(
+  ...SERVICE_AREA_CITIES.filter(
     (t) => !completedCities.some((c) => c.slug === t.slug),
   ).map((t) => ({ ...t, projects: 0, panels: 0, hasCompletedWork: false })),
 ];
+
+// A city with completed work that isn't on the roster would get a page today
+// and lose it the moment its job data changes. Catch that at build time.
+const rosterSlugs = new Set(SERVICE_AREA_CITIES.map((c) => c.slug));
+for (const city of completedCities) {
+  if (!rosterSlugs.has(city.slug)) {
+    throw new Error(
+      `${city.city}, ${city.state} has completed work but is not in ` +
+        `SERVICE_AREA_CITIES. Add it, or its page disappears when the job data ` +
+        `changes — see the note on that list.`,
+    );
+  }
+}
 
 // Two cities sharing a slug would collapse into one route and drop a page
 // silently. Fail the build instead — this is cheap to catch and confusing to

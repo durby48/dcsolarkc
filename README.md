@@ -34,7 +34,8 @@ data/portfolio.json  Generated city aggregates (do not hand-edit)
 lib/                 Site config, SEO helpers, content sources, Supabase clients
   seo.ts             pageMetadata() / breadcrumbSchema() — every page uses these
   services.ts        Service definitions (source of truth for routes + sitemap)
-  portfolio.ts       City data + service-area list
+  portfolio.ts       City roster + merged completed-work counts
+  city-notes.ts      Researched local content, one entry per city
   blog.ts            MDX frontmatter reader
   supabase/          Browser + server Supabase clients
 scripts/             Build-time data fetch + pre-ship privacy and SEO gates
@@ -65,9 +66,18 @@ Body copy in Markdown.
 
 ### Adding a service or a city
 
-Services live in `lib/services.ts`; target cities (markets with no completed job
-yet) live in `TARGET_CITIES` in `lib/portfolio.ts`. Adding an entry to either
-creates the page, the internal links and the sitemap entry together.
+Services live in `lib/services.ts`. Cities live in `SERVICE_AREA_CITIES` in
+`lib/portfolio.ts` — that list is the canonical roster and is deliberately
+independent of the job data, so a page never disappears because a job changed
+stage. Completed-work counts merge in from `data/portfolio.json`.
+
+A new city also needs an entry in `lib/city-notes.ts`, or **the build fails**.
+That is intentional: 29 pages differing only by place name is the doorway-page
+pattern search engines discount, so every city has to say something true and
+specific about itself. Research it — median housing age, the electric utility
+and its net metering terms, terrain, HOA and historic-district constraints — and
+leave out anything you can't verify. A wrong permit rule is worse than a shorter
+paragraph.
 
 ### Refreshing the portfolio numbers
 
@@ -91,10 +101,16 @@ stale counts rather than a failure.
 npm run build && npm run check
 ```
 
-- `check:privacy` — scans the build output for street addresses, internal job
-  numbers and dollar values. Must be clean before shipping.
+- `test:parser` — the job-address parser. It was once silently wrong and dropped
+  two completed jobs out of the portfolio, so it has tests now. Fixtures are
+  invented addresses; never paste a real one in.
+- `check:privacy` — scans the build output **and the committed source** for
+  street addresses, internal job numbers and dollar values. Source is included
+  because a real address once reached a doc comment while code was being moved,
+  and a build-only scan would have let it into a public repo.
 - `check:seo` — every prerendered page needs a unique title and description,
-  exactly one `<h1>`, a canonical on the `www` host, OG tags and structured data.
+  exactly one `<h1>`, a canonical on the `www` host, OG tags, structured data
+  and a NAP matching `lib/site.ts`.
 
 ### Canonicals
 

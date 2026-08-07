@@ -34,8 +34,11 @@ next-env.d.ts
 deploy_key_dcsolar
 deploy_key_dcsolar.pub
 
-# build helper scripts
-/scripts
+# Build helper scripts ARE committed. `prebuild` runs
+# scripts/fetch-portfolio.mjs, so ignoring this directory breaks the Vercel
+# build with a missing-module error. Keep throwaway local helpers in
+# scripts/local/ instead, which stays ignored.
+/scripts/local/
 
 # service-account / secret keys (never commit)
 *service-account*.json

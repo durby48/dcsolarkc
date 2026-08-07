@@ -17,6 +17,7 @@ import {
   type ServedCity,
 } from "@/lib/portfolio";
 import { getService, services } from "@/lib/services";
+import { getCityNote } from "@/lib/city-notes";
 import { siteConfig } from "@/lib/site";
 import {
   absoluteUrl,
@@ -28,6 +29,15 @@ import {
 type Params = { params: { city: string } };
 
 export function generateStaticParams() {
+  // A city page without local context is a template clone, which is the exact
+  // pattern search engines discount. Fail the build rather than ship one.
+  const missing = servedCities.filter((c) => !getCityNote(c.slug));
+  if (missing.length) {
+    throw new Error(
+      `No local content for: ${missing.map((c) => `${c.city}, ${c.state}`).join("; ")}. ` +
+        `Add an entry to lib/city-notes.ts — researched, not invented.`,
+    );
+  }
   return servedCities.map((city) => ({ city: city.slug }));
 }
 
@@ -95,6 +105,7 @@ export default function CityPage({ params }: Params) {
   ];
   const faqs = cityFaqs(city);
   const nearby = nearbyCities(city.slug);
+  const note = getCityNote(city.slug);
 
   const rr = getService("solar-panel-removal-reinstall");
   const serviceSchema = {
@@ -187,6 +198,32 @@ export default function CityPage({ params }: Params) {
         <section className="bg-cream py-16 sm:py-20">
           <div className="container-px">
             <div className="mx-auto max-w-3xl space-y-12">
+              {note && (
+                <div>
+                  <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+                    Solar in {city.city}, specifically
+                  </h2>
+                  {note.local.map((paragraph) => (
+                    <p
+                      key={paragraph.slice(0, 40)}
+                      className="mt-4 leading-relaxed text-ink/75"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                  {note.utility && (
+                    <div className="mt-6 rounded-2xl border border-ocean/25 bg-sky-soft/50 px-6 py-5">
+                      <h3 className="font-display text-base font-bold text-ink">
+                        Your utility and net metering
+                      </h3>
+                      <p className="mt-2 leading-relaxed text-ink/75">
+                        {note.utility}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+
               <div>
                 <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
                   Roof replacements in {city.city}
