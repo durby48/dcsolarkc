@@ -23,13 +23,89 @@ Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Sup
 ```
 app/                 App Router pages, layout, API routes, sitemap/robots
   api/quote/         POST endpoint that saves quote requests to Supabase
+  services/          Service index + one page per service
+  solar-panel-removal/[city]/   Service-area (city) pages
+  service-areas/     Index of every city we serve
+  completed-projects/ City-level portfolio aggregates
+  blog/              Blog index, posts, tag pages, RSS, per-post OG images
 components/          UI sections (Header, Hero, Services, QuoteForm, etc.)
-lib/                 Site config, validation, email, Supabase clients
+content/blog/        Blog posts as MDX files — add a file to publish
+data/portfolio.json  Generated city aggregates (do not hand-edit)
+lib/                 Site config, SEO helpers, content sources, Supabase clients
+  seo.ts             pageMetadata() / breadcrumbSchema() — every page uses these
+  services.ts        Service definitions (source of truth for routes + sitemap)
+  portfolio.ts       City data + service-area list
+  blog.ts            MDX frontmatter reader
   supabase/          Browser + server Supabase clients
+scripts/             Build-time data fetch + pre-ship privacy and SEO gates
 public/              logo.png (official KC skyline mark) + icon.svg
 styles/              Global Tailwind styles + brand tokens
 types/               Database + quote types
 ```
+
+## Content workflows
+
+### Publishing a blog post
+
+Add an MDX file to `content/blog/`. That's the whole workflow — the index, tag
+pages, RSS feed, OG image and sitemap all pick it up automatically.
+
+```markdown
+---
+title: "Your post title"
+description: "One sentence — used in search results and link previews."
+date: 2026-08-07
+tags: [removal-reinstall, roofing]
+author: Devon Durbin
+draft: false          # true keeps it out of the build entirely
+---
+
+Body copy in Markdown.
+```
+
+### Adding a service or a city
+
+Services live in `lib/services.ts`; target cities (markets with no completed job
+yet) live in `TARGET_CITIES` in `lib/portfolio.ts`. Adding an entry to either
+creates the page, the internal links and the sitemap entry together.
+
+### Refreshing the portfolio numbers
+
+`scripts/fetch-portfolio.mjs` runs automatically before every build (`prebuild`).
+It queries completed jobs, reduces them to per-city counts, and writes
+`data/portfolio.json`. Run it by hand with `npm run portfolio`.
+
+It needs `SUPABASE_URL` (or `NEXT_PUBLIC_SUPABASE_URL`) and
+`SUPABASE_SERVICE_ROLE_KEY` in the environment. Without them it leaves the
+committed JSON alone and exits cleanly, so a build without secrets gets slightly
+stale counts rather than a failure.
+
+> **Privacy — non-negotiable.** Job records contain customer names and the street
+> addresses of private homes. Only city, state, project count and panel count may
+> reach `data/portfolio.json` or any public page. The aggregator enforces this on
+> write; `npm run check:privacy` re-checks the built output.
+
+## Pre-ship checks
+
+```bash
+npm run build && npm run check
+```
+
+- `check:privacy` — scans the build output for street addresses, internal job
+  numbers and dollar values. Must be clean before shipping.
+- `check:seo` — every prerendered page needs a unique title and description,
+  exactly one `<h1>`, a canonical on the `www` host, OG tags and structured data.
+
+### Canonicals
+
+The root layout deliberately sets **no** `alternates.canonical`. Metadata on the
+root layout is inherited by every route, so a canonical there would make each
+page declare itself a duplicate of the homepage and drop out of the index. Every
+page sets its own canonical through `pageMetadata()` in `lib/seo.ts` — use it for
+any new route.
+
+The site serves at `www.dcsolarkc.com` (the apex 308s to it), so `siteConfig.url`
+carries the `www` host and canonicals, OG urls and the sitemap all agree on it.
 
 ## Getting Started (Local Dev)
 
@@ -134,5 +210,9 @@ Logo: `public/logo.png` — the official DC Solar KC Kansas City–skyline wordm
 ## Notes
 
 - Contact details live in `lib/site.ts`.
-- All copy is original to DC Solar KC. Update service descriptions in `components/Services.tsx`.
+- All copy is original to DC Solar KC. The homepage service cards live in
+  `components/Services.tsx`; the standalone service pages live in `lib/services.ts`.
 - No pricing is published on the site (quote-based). Add a Pricing section later if desired.
+- This repo also hosts the gated internal ops client (`/operations`, `/login`,
+  `/api/*`), protected by `middleware.ts`. It is `noindex`/disallowed and kept out
+  of the sitemap. Marketing work should leave those routes alone.

@@ -34,7 +34,7 @@ export function Header() {
       }`}
     >
       <div className="container-px flex h-16 items-center justify-between sm:h-[4.5rem]">
-        <a href="#top" className="flex items-center" aria-label={`${siteConfig.name} home`}>
+        <a href="/" className="flex items-center" aria-label={`${siteConfig.name} home`}>
           <Logo priority className="h-8 sm:h-9" />
         </a>
 
@@ -58,7 +58,7 @@ export function Header() {
           >
             Employee Login
           </a>
-          <a href="#contact" className="btn-primary">
+          <a href="/#contact" className="btn-primary">
             Free Quote
           </a>
         </nav>
@@ -97,7 +97,7 @@ export function Header() {
           >
             Employee Login
           </a>
-          <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-2 w-full">
+          <a href="/#contact" onClick={() => setOpen(false)} className="btn-primary mt-2 w-full">
             Free Quote
           </a>
         </nav>

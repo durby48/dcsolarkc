@@ -11,33 +11,45 @@ import {
 type Service = {
   icon: ComponentType<SVGProps<SVGSVGElement>>;
   title: string;
+  /** Other names the same work goes by — shown under the title. */
+  alsoCalled?: string;
   description: string;
   points: string[];
+  href: string;
+  /** The two headline services. Both carry equal billing (Devon 2026-08-07). */
   featured?: boolean;
 };
 
+// Order matches lib/services.ts so the homepage and /services agree. The two
+// `featured` entries are co-equal — the order between them is not a ranking.
 const services: Service[] = [
   {
-    icon: HomeIcon,
-    title: "Residential Solar Installation",
+    icon: ShieldIcon,
+    title: "Solar Removal & Reinstall",
+    alsoCalled: "Also called solar detach & reset",
     description:
-      "Custom rooftop and ground-mount solar systems designed to cut your home's energy bills and lock in predictable power for decades.",
+      "Safely removing and reinstalling solar for roof replacements and storm or insurance claims — with the documentation adjusters need.",
+    points: ["Roofing-coordinated R&R", "Claim documentation & photos", "Obsolete-system restoration"],
+    href: "/services/solar-panel-removal-reinstall",
+    featured: true,
+  },
+  {
+    icon: HomeIcon,
+    title: "Solar Installation",
+    alsoCalled: "Residential & commercial",
+    description:
+      "Custom rooftop and ground-mount solar for homes and businesses — designed around your roof and your usage to cut energy bills for decades.",
     points: ["Custom system design", "Rooftop & ground mount", "Battery-ready options"],
+    href: "/services/solar-panel-installation",
+    featured: true,
   },
   {
     icon: BuildingIcon,
-    title: "Commercial Solar",
+    title: "Critter Guard Installation",
     description:
-      "Scalable solar for businesses, warehouses, and multi-unit properties — reduce operating costs and strengthen your bottom line.",
-    points: ["Low-slope & flat roofs", "Energy cost analysis", "Minimal downtime installs"],
-  },
-  {
-    icon: ShieldIcon,
-    title: "Removals & Reinstalls for Insurance Claims",
-    description:
-      "Our specialty: safely removing and reinstalling solar for roof replacements and storm/insurance claims — with the documentation adjusters need.",
-    points: ["Roofing-coordinated R&R", "Claim documentation & photos", "Obsolete-system restoration"],
-    featured: true,
+      "Mesh fitted around the array perimeter to keep squirrels and nesting birds out from under your panels — without new roof penetrations.",
+    points: ["Squirrel & bird exclusion", "Protects wiring & conduit", "No new roof penetrations"],
+    href: "/services/critter-guard-installation",
   },
   {
     icon: WrenchIcon,
@@ -45,6 +57,7 @@ const services: Service[] = [
     description:
       "Keep your system producing at its peak with inspections, troubleshooting, component replacement, and performance tune-ups.",
     points: ["System inspections", "Component replacement", "Performance checkups"],
+    href: "/services/solar-panel-repair",
   },
 ];
 
@@ -73,15 +86,20 @@ export function Services() {
               >
                 {service.featured && (
                   <span className="mb-4 inline-block rounded-full bg-sun/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink">
-                    Our Specialty
+                    Core Service
                   </span>
                 )}
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ink text-sun">
                   <Icon className="h-7 w-7" />
                 </div>
                 <h3 className="mt-5 font-display text-xl font-bold text-ink">
-                  {service.title}
+                  <a href={service.href} className="transition-colors hover:text-ocean">
+                    {service.title}
+                  </a>
                 </h3>
+                {service.alsoCalled && (
+                  <p className="mt-1.5 text-sm text-ink/55">{service.alsoCalled}</p>
+                )}
                 <p className="mt-3 leading-relaxed text-ink/70">{service.description}</p>
                 <ul className="mt-5 space-y-2">
                   {service.points.map((point) => (
@@ -100,10 +118,14 @@ export function Services() {
           <PanelIcon className="hidden h-8 w-8 shrink-0 text-ocean sm:block" />
           <p className="text-ink/80">
             Need solar taken down for a roof replacement or storm claim?{" "}
-            <a href="#contact" className="font-semibold text-ocean underline-offset-2 hover:underline">
-              We handle removals &amp; reinstalls
+            <a
+              href="/services/solar-panel-removal-reinstall"
+              className="font-semibold text-ocean underline-offset-2 hover:underline"
+            >
+              We handle removal &amp; reinstall
             </a>{" "}
-            — including obsolete systems no longer supported by the manufacturer.
+            — detach and reset on your adjuster&apos;s estimate — including
+            obsolete systems no longer supported by the manufacturer.
           </p>
         </div>
       </div>

@@ -5,14 +5,21 @@
   "description": "DC Solar KC — residential & commercial solar installation, removals and reinstalls for insurance claims, serving the Kansas City metro.",
   "scripts": {
     "dev": "next dev",
+    "portfolio": "node scripts/fetch-portfolio.mjs",
+    "prebuild": "node scripts/fetch-portfolio.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "check:privacy": "node scripts/check-privacy.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "check": "npm run check:privacy && npm run check:seo"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.0",
     "@supabase/supabase-js": "^2.108.2",
+    "gray-matter": "^4.0.3",
     "next": "^14.2.35",
+    "next-mdx-remote": "^6.0.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

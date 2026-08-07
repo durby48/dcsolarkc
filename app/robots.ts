@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       // Non-public remote-ops embed + its static bundle (gated, noindex).
-      disallow: ["/operations", "/ops-client"],
+      disallow: ["/operations", "/ops-client", "/login"],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
   };
