@@ -248,6 +248,18 @@ export default function PrivacyPage() {
                   </li>
                 </ul>
                 <p>
+                  Mobile phone numbers collected for SMS are not sold, rented, or shared with third
+                  parties or affiliates for marketing purposes. Text-messaging opt-in data is not
+                  shared with any third party.
+                </p>
+                <p>
+                  Full texting terms, including STOP/HELP keywords, are in our{" "}
+                  <a href="/sms-terms" className="text-ocean hover:underline">
+                    SMS Terms &amp; Conditions
+                  </a>
+                  .
+                </p>
+                <p>
                   Our calls and texts are delivered through a telecommunications provider (currently
                   Twilio). Calls placed through the app may be connected through our business number
                   rather than an employee&apos;s personal phone. We may keep call logs and message

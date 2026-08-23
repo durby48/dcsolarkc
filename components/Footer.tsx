@@ -67,6 +67,8 @@ export function Footer() {
           <p>&copy; {year} {siteConfig.legalName}. All rights reserved.</p>
           <p>
             <a href="/privacy" className="transition-colors hover:text-ocean">Privacy Policy</a>
+            {" "}&middot;{" "}
+            <a href="/sms-terms" className="transition-colors hover:text-ocean">SMS Terms</a>
             {" "}&middot; Kansas City solar &middot; {siteConfig.domain}
           </p>
         </div>

@@ -10,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${siteConfig.url}/sms-terms`,
+      lastModified: new Date("2026-08-23"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
       url: `${siteConfig.url}/privacy`,
       lastModified: new Date("2026-08-23"),
       changeFrequency: "yearly",
