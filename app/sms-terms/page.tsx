@@ -50,7 +50,7 @@ export default function SmsTermsPage() {
                 <H2>Who is sending</H2>
                 <p>
                   Text messages under this program are sent by <strong>{siteConfig.name}</strong>, a
-                  trade name of Durbin Enterprises LLC, a solar installation company based in{" "}
+                  trade name of {siteConfig.legalName}, a solar installation company based in{" "}
                   {siteConfig.baseCity}, serving the greater Kansas City metro. Messages are sent from
                   our business number, <strong>{TEXTING_NUMBER}</strong>.
                 </p>
