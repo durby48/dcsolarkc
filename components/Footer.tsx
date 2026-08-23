@@ -34,7 +34,8 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="transition-colors hover:text-ocean">
+                  {/* Absolute so the links also work from /privacy and other sub-pages. */}
+                  <a href={`/${link.href}`} className="transition-colors hover:text-ocean">
                     {link.label}
                   </a>
                 </li>
@@ -64,7 +65,10 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-ink/15 pt-6 text-xs text-ink/60 sm:flex-row">
           <p>&copy; {year} {siteConfig.legalName}. All rights reserved.</p>
-          <p>Kansas City solar &middot; {siteConfig.domain}</p>
+          <p>
+            <a href="/privacy" className="transition-colors hover:text-ocean">Privacy Policy</a>
+            {" "}&middot; Kansas City solar &middot; {siteConfig.domain}
+          </p>
         </div>
       </div>
     </footer>
