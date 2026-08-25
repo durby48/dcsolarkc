@@ -41,6 +41,7 @@ export function QuoteForm() {
       property_type: formData.get("property_type"),
       is_insurance_claim: formData.get("is_insurance_claim") === "on",
       message: formData.get("message"),
+      sms_consent: formData.get("sms_consent") === "on",
     };
 
     try {
@@ -156,6 +157,38 @@ export function QuoteForm() {
           <label htmlFor="is_insurance_claim" className="flex items-center gap-3 rounded-xl border border-ink/15 bg-cream/50 px-4 py-3 text-sm text-ink">
             <input id="is_insurance_claim" name="is_insurance_claim" type="checkbox" className="h-5 w-5 rounded border-ink/30 text-ocean focus:ring-ocean/40" />
             This is related to an insurance claim or roof replacement
+          </label>
+        </div>
+
+        {/* SMS consent — separate from the insurance-claim checkbox above and
+            from form submission itself. Unchecked by default; optional; never
+            auto-selected. Do not infer consent from a phone number alone. */}
+        <div className="sm:col-span-2">
+          <label
+            htmlFor="sms_consent"
+            className="flex items-start gap-3 rounded-xl border border-ink/15 bg-cream/50 px-4 py-3 text-sm text-ink/80"
+          >
+            <input
+              id="sms_consent"
+              name="sms_consent"
+              type="checkbox"
+              className="mt-0.5 h-5 w-5 shrink-0 rounded border-ink/30 text-ocean focus:ring-ocean/40"
+            />
+            <span>
+              I agree to receive conversational and transactional text messages from DC
+              Solar KC about my inquiry, appointments, estimates, and project updates.
+              Message frequency varies. Message and data rates may apply. Reply STOP to
+              opt out or HELP for assistance. Consent is not a condition of purchase.
+              View our{" "}
+              <a href="/privacy" className="text-ocean underline hover:text-ocean/80">
+                Privacy Policy
+              </a>{" "}
+              and{" "}
+              <a href="/sms-terms" className="text-ocean underline hover:text-ocean/80">
+                SMS Terms &amp; Conditions
+              </a>
+              .
+            </span>
           </label>
         </div>
       </div>

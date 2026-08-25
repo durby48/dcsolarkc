@@ -32,6 +32,10 @@ export function validateQuoteInput(raw: unknown): ValidationResult {
   const property_type = asTrimmedString(body.property_type);
   const message = asTrimmedString(body.message);
   const is_insurance_claim = asBool(body.is_insurance_claim);
+  // Optional and unchecked by default — never inferred from anything else on
+  // the form. asBool() only returns true for an explicit affirmative value,
+  // so a missing/false/absent field always resolves to no consent.
+  const sms_consent = asBool(body.sms_consent);
 
   if (!name) errors.name = "Please tell us your name.";
   if (!email) {
@@ -57,6 +61,7 @@ export function validateQuoteInput(raw: unknown): ValidationResult {
       property_type: property_type || null,
       is_insurance_claim,
       message: message || null,
+      sms_consent,
     },
   };
 }

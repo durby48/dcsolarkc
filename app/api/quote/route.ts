@@ -3,6 +3,7 @@ import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { validateQuoteInput } from "@/lib/validation";
 import { sendNotificationEmail, escapeHtml } from "@/lib/email";
 import { rateLimit } from "@/lib/rateLimit";
+import { buildSmsConsentFields } from "@/lib/smsConsent";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -36,11 +37,21 @@ export async function POST(request: Request) {
     );
   }
 
+  // The checkbox's raw boolean is the only client-supplied consent signal;
+  // everything else (timestamp, source, disclosure version) is computed here
+  // so it can never be spoofed by the request body. See lib/smsConsent.ts.
+  const { sms_consent: consentGiven, ...quoteFields } = result.data;
+  const userAgent = request.headers.get("user-agent");
+  const smsConsentFields = buildSmsConsentFields(consentGiven ?? false, {
+    ip: ip !== "unknown" ? ip : null,
+    userAgent,
+  });
+
   try {
     const supabase = getSupabaseServerClient();
     const { error } = await supabase
       .from("quote_requests")
-      .insert({ ...result.data, status: "new" });
+      .insert({ ...quoteFields, ...smsConsentFields, status: "new" });
 
     if (error) {
       console.error("quote insert failed", error.code ?? "unknown");
@@ -79,8 +90,14 @@ export async function POST(request: Request) {
     );
   }
 
+  // Only mention texting when the visitor actually opted in — never imply
+  // SMS enrollment from a phone number or an unchecked box.
+  const confirmationMessage = consentGiven
+    ? "Thanks! We received your request and may follow up by text, phone, or email shortly."
+    : "Thanks! We received your request and will be in touch shortly.";
+
   return NextResponse.json(
-    { ok: true, message: "Thanks! We received your request and will be in touch shortly." },
+    { ok: true, message: confirmationMessage },
     { status: 201 }
   );
 }

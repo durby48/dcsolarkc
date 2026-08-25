@@ -9,7 +9,7 @@ export const siteConfig = {
   shortDescription:
     "Residential & commercial solar installation, removals, and reinstalls for the Kansas City metro.",
   email: "devon@dcsolarkc.com",
-  phone: "816-274-2415",
+  phone: "816-744-6473",
   owner: "Devon Durbin",
   serviceArea: "Serving the greater Kansas City metro — Missouri & Kansas",
   baseCity: "Lee's Summit, MO",

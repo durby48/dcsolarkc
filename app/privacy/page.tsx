@@ -225,11 +225,18 @@ export default function PrivacyPage() {
               <section className="space-y-4">
                 <H2 id="sms">4. Text messages and phone calls</H2>
                 <p>
-                  By giving us your phone number — on the quote form, in the app, or in person — you
-                  agree that we may call or text you about your quote and your project. These are
-                  transactional and customer-care messages, such as appointment confirmations,
-                  scheduling updates, questions about your property, and invoice notices. Message
-                  frequency varies with the needs of your project.
+                  {siteConfig.name} sends conversational and transactional text messages only to
+                  individuals who have provided appropriate consent. Providing a phone number by
+                  itself does not constitute consent to receive SMS messages. Where applicable,
+                  customers may opt in by voluntarily selecting the SMS consent checkbox on our
+                  quote form, providing separately documented consent during customer onboarding,
+                  or initiating a text-message conversation with us. Consent to receive text
+                  messages is not a condition of purchasing goods or services.
+                </p>
+                <p>
+                  Once you have consented, these are transactional and customer-care messages, such
+                  as appointment confirmations, scheduling updates, questions about your property,
+                  and invoice notices. Message frequency varies with the needs of your project.
                 </p>
                 <ul className="list-disc space-y-1.5 pl-6">
                   <li>
@@ -248,9 +255,10 @@ export default function PrivacyPage() {
                   </li>
                 </ul>
                 <p>
-                  Mobile phone numbers collected for SMS are not sold, rented, or shared with third
-                  parties or affiliates for marketing purposes. Text-messaging opt-in data is not
-                  shared with any third party.
+                  Mobile information will not be shared with third parties or affiliates for
+                  marketing or promotional purposes. Text-messaging originator opt-in data and
+                  consent will not be shared with any third parties, excluding aggregators and
+                  providers of the text-messaging services.
                 </p>
                 <p>
                   Full texting terms, including STOP/HELP keywords, are in our{" "}

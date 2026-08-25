@@ -27,6 +27,19 @@ export type QuoteRequest = {
   is_insurance_claim: boolean;
   message: string | null;
   status: QuoteStatus;
+  /** Affirmative SMS opt-in from the quote-form checkbox. Never inferred from
+   *  the presence of a phone number — see config/SMS_CONSENT_SETUP.md. */
+  sms_consent: boolean;
+  /** UTC timestamp the checkbox was checked at submission time. Null unless
+   *  sms_consent is true — set server-side only, never client-supplied. */
+  sms_consent_at: string | null;
+  /** Where consent was captured, e.g. "public_quote_form". */
+  sms_consent_source: string | null;
+  /** Disclosure copy version shown at the time of consent (audit trail). */
+  sms_consent_version: string | null;
+  /** Best-effort evidence; absent when not available. */
+  sms_consent_ip: string | null;
+  sms_consent_user_agent: string | null;
 };
 
 /** Shape submitted by the public quote form (no server-managed fields). */
@@ -39,6 +52,20 @@ export type QuoteRequestInput = {
   property_type?: string | null;
   is_insurance_claim?: boolean;
   message?: string | null;
+  /** Raw checkbox state from the form. The server derives the rest of the
+   *  sms_consent_* evidence fields — this is the only client-supplied part. */
+  sms_consent?: boolean;
+};
+
+/** Server-computed SMS consent evidence attached to a quote insert. Never
+ *  built from client input beyond the raw `sms_consent` boolean above. */
+export type SmsConsentFields = {
+  sms_consent: boolean;
+  sms_consent_at: string | null;
+  sms_consent_source: string | null;
+  sms_consent_version: string | null;
+  sms_consent_ip: string | null;
+  sms_consent_user_agent: string | null;
 };
 
 /** What an authenticated employee may do once their scope is honored (mirrors
@@ -272,12 +299,13 @@ export type Database = {
     Tables: {
       quote_requests: {
         Row: QuoteRequest;
-        Insert: QuoteRequestInput & {
-          id?: string;
-          created_at?: string;
-          status?: QuoteStatus;
-          is_insurance_claim?: boolean;
-        };
+        Insert: Omit<QuoteRequestInput, "sms_consent"> &
+          Partial<SmsConsentFields> & {
+            id?: string;
+            created_at?: string;
+            status?: QuoteStatus;
+            is_insurance_claim?: boolean;
+          };
         Update: Partial<QuoteRequest>;
         Relationships: [];
       };

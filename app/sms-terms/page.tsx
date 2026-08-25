@@ -11,9 +11,6 @@ export const metadata: Metadata = {
 
 const EFFECTIVE_DATE = "August 23, 2026";
 
-/** The number customer texts are sent from (Twilio business line). */
-const TEXTING_NUMBER = "(816) 744-6473";
-
 function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="font-display text-xl font-bold text-ink">{children}</h2>;
 }
@@ -52,7 +49,7 @@ export default function SmsTermsPage() {
                   Text messages under this program are sent by <strong>{siteConfig.name}</strong>, a
                   trade name of {siteConfig.legalName}, a solar installation company based in{" "}
                   {siteConfig.baseCity}, serving the greater Kansas City metro. Messages are sent from
-                  our business number, <strong>{TEXTING_NUMBER}</strong>.
+                  our business number, <strong>{siteConfig.phone}</strong>.
                 </p>
                 <p>
                   Contact us any time at{" "}
@@ -73,10 +70,12 @@ export default function SmsTermsPage() {
                   These are customer-care and account messages about your solar project, such as:
                 </p>
                 <ul className="list-disc space-y-1.5 pl-6">
+                  <li>Responses to your inquiry and quote requests</li>
                   <li>Appointment scheduling and reminders</li>
                   <li>&ldquo;On our way&rdquo; and &ldquo;arrived&rdquo; notices from our crew</li>
-                  <li>Job status updates</li>
+                  <li>Job status and project updates</li>
                   <li>Estimates, invoices, and receipts</li>
+                  <li>Customer support and questions about your property</li>
                   <li>Occasional requests for feedback or a review after your project is complete</li>
                 </ul>
                 <p>We do not send marketing or promotional text campaigns under this program.</p>
@@ -85,10 +84,12 @@ export default function SmsTermsPage() {
               <section className="space-y-4">
                 <H2>Consent and how often</H2>
                 <p>
-                  You receive texts only if you gave us your mobile number and agreed to be texted —
-                  on our estimate or contract form, in the DC Solar KC app, or by texting us first.
-                  Consent to receive texts is <strong>not</strong> a condition of purchasing anything
-                  from us. Message frequency varies; typically a handful of messages per project.
+                  Giving us your phone number by itself does not sign you up for texts. You receive
+                  texts only after you affirmatively opt in — by selecting the SMS consent checkbox
+                  on our quote form, through separately documented consent during onboarding, or by
+                  texting us first. Consent to receive texts is <strong>not</strong> a condition of
+                  purchasing anything from us. Message frequency varies; typically a handful of
+                  messages per project.
                 </p>
               </section>
 
@@ -131,8 +132,10 @@ export default function SmsTermsPage() {
               <section className="space-y-4">
                 <H2>Your information</H2>
                 <p>
-                  We do not sell or share mobile numbers or SMS consent with anyone for marketing
-                  purposes. Text-messaging opt-in data is not shared with any third party. See our{" "}
+                  Mobile information will not be shared with third parties or affiliates for
+                  marketing or promotional purposes. Text-messaging originator opt-in data and
+                  consent will not be shared with any third parties, excluding aggregators and
+                  providers of the text-messaging services. See our{" "}
                   <a href="/privacy" className="text-ocean hover:underline">
                     Privacy Policy
                   </a>{" "}
