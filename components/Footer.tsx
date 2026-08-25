@@ -8,6 +8,14 @@ const services = [
   "Insurance Claims",
 ];
 
+// The header nav is already at capacity on desktop, so the "Areas we serve"
+// section is linked from the footer instead — it still gives the section a
+// real internal link, which is what crawlers follow.
+const footerLinks = [
+  ...navLinks,
+  { label: "Areas We Serve", href: "#service-area" },
+];
+
 export function Footer() {
   const year = new Date().getFullYear();
 
@@ -30,9 +38,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-ink">Explore</h3>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-ink">Explore</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {navLinks.map((link) => (
+              {footerLinks.map((link) => (
                 <li key={link.href}>
                   {/* Absolute so the links also work from /privacy and other sub-pages. */}
                   <a href={`/${link.href}`} className="transition-colors hover:text-ocean">
@@ -44,7 +52,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-ink">Get in touch</h3>
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-ink">Get in touch</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <a href={`tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`} className="transition-colors hover:text-ocean">

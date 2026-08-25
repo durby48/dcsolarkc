@@ -19,9 +19,13 @@ const sora = Sora({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Solar Installation in Kansas City`,
+    default: `${siteConfig.name} — Kansas City Solar Installation & Panel Removal`,
     template: `%s | ${siteConfig.name}`,
   },
+  applicationName: siteConfig.name,
+  // Stops iOS Safari from auto-linking (and restyling) numbers in body copy
+  // that aren't phone numbers, while our real tel: links keep working.
+  formatDetection: { telephone: false, address: false, email: false },
   description: siteConfig.description,
   keywords: [
     "solar installation Kansas City",
@@ -36,26 +40,30 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
+  // og:image / twitter:image are supplied by the app/opengraph-image.tsx file
+  // convention, which Next merges in automatically (including the absolute URL
+  // and dimensions social crawlers require).
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Solar Installation in Kansas City`,
+    title: `${siteConfig.name} — Kansas City Solar Installation & Panel Removal`,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Solar Installation in Kansas City`,
+    title: `${siteConfig.name} — Kansas City Solar Installation & Panel Removal`,
     description: siteConfig.description,
   },
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg" }],
   },
-  alternates: {
-    canonical: siteConfig.url,
-  },
+  // NOTE: no canonical here on purpose. Metadata is inherited, so a canonical
+  // set on the layout would stamp the homepage URL onto EVERY route (/login,
+  // /operations), telling Google those pages are duplicates of the homepage.
+  // Each public page declares its own canonical instead — see app/page.tsx.
   robots: {
     index: true,
     follow: true,

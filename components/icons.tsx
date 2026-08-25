@@ -2,7 +2,13 @@ import type { SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
+// Every icon in this file is decorative — it sits beside text that already
+// carries the meaning. aria-hidden keeps screen readers from announcing them
+// as unlabelled graphics. A caller that needs a meaningful icon can override
+// it via props (the spread below puts caller props last).
 const base = {
+  "aria-hidden": true,
+  focusable: false,
   fill: "none",
   stroke: "currentColor",
   strokeWidth: 1.7,

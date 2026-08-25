@@ -1,4 +1,9 @@
-const faqs = [
+/**
+ * Exported so components/StructuredData.tsx can emit FAQPage JSON-LD from the
+ * exact same copy that renders on the page. Google requires the structured
+ * data to match the visible answer, so these must never be maintained twice.
+ */
+export const faqs = [
   {
     q: "Do you handle solar removal and reinstallation for roof replacements?",
     a: "Yes — this is one of our specialties. We safely remove your panels and mounting hardware, coordinate with your roofer, and reinstall everything once the new roof is on. We document the process for insurance and warranty purposes.",
