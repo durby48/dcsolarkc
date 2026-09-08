@@ -2,6 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 
+import { Turnstile, TURNSTILE_SITE_KEY } from "@/components/Turnstile";
+import { HONEYPOT_FIELD } from "@/lib/turnstile";
+
 const serviceOptions = [
   "Residential Solar Installation",
   "Commercial Solar Installation",
@@ -23,6 +26,11 @@ export function QuoteForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  // Anti-abuse (see lib/turnstile.ts): the Turnstile token is issued by the
+  // widget and checked on the server; the honeypot is a field no person sees.
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  const challengeRequired = Boolean(TURNSTILE_SITE_KEY);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -42,6 +50,8 @@ export function QuoteForm() {
       is_insurance_claim: formData.get("is_insurance_claim") === "on",
       message: formData.get("message"),
       sms_consent: formData.get("sms_consent") === "on",
+      [HONEYPOT_FIELD]: formData.get(HONEYPOT_FIELD),
+      turnstile_token: turnstileToken,
     };
 
     try {
@@ -54,8 +64,12 @@ export function QuoteForm() {
 
       if (!res.ok) {
         setStatus("error");
-        setMessage(data?.message ?? "Something went wrong. Please try again.");
+        // 429 from the rate limiter answers with `error`; everything else with `message`.
+        setMessage(data?.message ?? data?.error ?? "Something went wrong. Please try again.");
         if (data?.errors) setFieldErrors(data.errors);
+        // A token is single-use: whatever went wrong, the next attempt needs
+        // a fresh one.
+        setTurnstileReset((n) => n + 1);
         return;
       }
 
@@ -95,7 +109,7 @@ export function QuoteForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-ink/10 bg-white/90 p-6 shadow-card sm:p-8"
+      className="relative rounded-2xl border border-ink/10 bg-white/90 p-6 shadow-card sm:p-8"
       noValidate
     >
       <div className="grid gap-5 sm:grid-cols-2">
@@ -193,14 +207,43 @@ export function QuoteForm() {
         </div>
       </div>
 
+      {/* Honeypot. Off-screen, unfocusable, ignored by assistive tech and by
+          browser autofill; a person never fills it, a form-filling bot does.
+          Not display:none — some bots skip hidden inputs. */}
+      <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor={HONEYPOT_FIELD}>Fax number (leave this empty)</label>
+        <input
+          id={HONEYPOT_FIELD}
+          name={HONEYPOT_FIELD}
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
+      </div>
+
+      {challengeRequired && (
+        <div className="mt-6">
+          <Turnstile onToken={setTurnstileToken} resetSignal={turnstileReset} />
+        </div>
+      )}
+
       {status === "error" && message && (
         <p className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {message}
         </p>
       )}
 
-      <button type="submit" disabled={status === "submitting"} className="btn-primary mt-6 w-full text-base disabled:cursor-not-allowed disabled:opacity-60">
-        {status === "submitting" ? "Sending..." : "Request My Free Quote"}
+      <button
+        type="submit"
+        disabled={status === "submitting" || (challengeRequired && !turnstileToken)}
+        className="btn-primary mt-6 w-full text-base disabled:cursor-not-allowed disabled:opacity-60"
+      >
+        {status === "submitting"
+          ? "Sending..."
+          : challengeRequired && !turnstileToken
+            ? "Checking you're not a robot…"
+            : "Request My Free Quote"}
       </button>
       <p className="mt-3 text-center text-xs text-ink/55">
         We&apos;ll never share your information. Expect a reply within 1–2 business days.

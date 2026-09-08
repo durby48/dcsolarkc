@@ -23,6 +23,10 @@ const OPTIONAL: ReadonlyArray<{ name: string; degrades: string }> = [
   { name: "GOOGLE_SA_KEY", degrades: "Gmail + Google Calendar integrations are disabled" },
   { name: "EMPLOYEE_PII_KEY", degrades: "the encrypted employee records vault is unavailable" },
   { name: "REVIEW_URL", degrades: "customer emails fall back to the siteConfig review link" },
+  {
+    name: "TURNSTILE_SECRET_KEY",
+    degrades: "the quote form runs on honeypot + rate limit only (no Cloudflare Turnstile challenge)",
+  },
 ];
 
 export function assertServerEnv(): void {

@@ -82,6 +82,45 @@ create policy "Allow public inserts"
 
 Review incoming leads in **Table Editor → `quote_requests`**.
 
+## Quote-form spam protection (added 2026-09-07)
+
+Every quote request received before this date was a bot (random-letter names
+and addresses, dotted-Gmail addresses, Tor exit IPs). Since the quote form now
+feeds the CRM automatically (a database trigger turns each `quote_requests`
+row into a lead), spam is stopped **before** the row is written, in
+`app/api/quote/route.ts`, in this order:
+
+1. **Rate limit** — unchanged, `lib/rateLimit.ts` (5 per 10 min per IP, per
+   serverless instance, best-effort).
+2. **Honeypot** — a text input named `fax_number`, positioned off-screen,
+   `tabindex=-1`, `aria-hidden`, `autocomplete=off`. Any content ⇒ rejected.
+3. **Cloudflare Turnstile** — the widget (`components/Turnstile.tsx`) issues a
+   token; the route verifies it with Cloudflare's `siteverify` using
+   `TURNSTILE_SECRET_KEY` (`lib/turnstile.ts`). Missing, invalid, expired or
+   reused tokens, and Cloudflare being unreachable, all reject.
+
+A rejection returns one generic sentence ("We couldn't submit your request.
+Please try again."), inserts nothing, emails nobody, and logs only the check
+that failed and the IP.
+
+**Until the Turnstile secret is set, the form runs on honeypot + rate limit
+only** (the route logs a warning in production). To switch the challenge on:
+
+1. https://dash.cloudflare.com → **Turnstile → Add widget** — name it
+   "dcsolarkc.com quote form", hostnames `dcsolarkc.com` and
+   `www.dcsolarkc.com`, widget mode **Managed**. (A free Cloudflare account is
+   enough; DNS does not have to move.)
+2. Vercel → project **dcsolarkc** → Settings → Environment Variables (Production
+   and Preview): `NEXT_PUBLIC_TURNSTILE_SITE_KEY` = the site key,
+   `TURNSTILE_SECRET_KEY` = the secret key.
+3. Redeploy (any push to `main`, or "Redeploy" in Vercel) — `NEXT_PUBLIC_*`
+   values are baked in at build time.
+
+`GET /api/quote` answers `{"turnstile":"enforced"}` once the secret is live.
+Local development: Cloudflare's test keys (site `1x00000000000000000000AA`,
+secret `1x0000000000000000000000000000000AA`) always pass; see
+https://developers.cloudflare.com/turnstile/troubleshooting/testing/.
+
 ## Deployment (Vercel)
 
 1. Push this folder to its GitHub repo.

@@ -4,9 +4,15 @@ import { validateQuoteInput } from "@/lib/validation";
 import { sendNotificationEmail, escapeHtml } from "@/lib/email";
 import { rateLimit } from "@/lib/rateLimit";
 import { buildSmsConsentFields } from "@/lib/smsConsent";
+import { honeypotTripped, turnstileEnforced, verifyTurnstile } from "@/lib/turnstile";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+// One sentence for every anti-abuse rejection. A bot must not learn which
+// check it failed; a person just sees "try again" and the widget re-issues
+// a token.
+const REJECTED = "We couldn't submit your request. Please try again.";
 
 export async function POST(request: Request) {
   const ip =
@@ -27,6 +33,27 @@ export async function POST(request: Request) {
       { ok: false, message: "Invalid request body." },
       { status: 400 }
     );
+  }
+
+  // ---- anti-abuse, all BEFORE anything is stored or emailed ---------------
+  // Order: honeypot (free) → Turnstile (one round trip to Cloudflare). Every
+  // historical submission through this form was a bot; see docs in the app
+  // repo, docs/LEAD_INTAKE.md §8. A rejection here means no quote_requests
+  // row, therefore no CRM lead and no notification to Devon.
+  if (honeypotTripped(raw)) {
+    console.warn("quote rejected: honeypot", { ip });
+    return NextResponse.json({ ok: false, message: REJECTED }, { status: 400 });
+  }
+  const turnstile = await verifyTurnstile(
+    (raw as Record<string, unknown> | null)?.turnstile_token,
+    ip !== "unknown" ? ip : null,
+  );
+  if (!turnstile.ok) {
+    console.warn("quote rejected: turnstile", { ip, reason: turnstile.reason });
+    return NextResponse.json({ ok: false, message: REJECTED }, { status: 400 });
+  }
+  if (turnstile.skipped && process.env.NODE_ENV === "production") {
+    console.warn("TURNSTILE_SECRET_KEY not set — quote form is running on honeypot + rate limit only.");
   }
 
   const result = validateQuoteInput(raw);
@@ -100,4 +127,9 @@ export async function POST(request: Request) {
     { ok: true, message: confirmationMessage },
     { status: 201 }
   );
+}
+
+/** Lets a health check (and tests) see whether the challenge is enforced. */
+export async function GET() {
+  return NextResponse.json({ ok: true, turnstile: turnstileEnforced() ? "enforced" : "not-configured" });
 }
