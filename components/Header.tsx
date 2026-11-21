@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BbbSeal } from "@/components/BbbSeal";
 import { Logo } from "@/components/Logo";
 import { MenuIcon, CloseIcon, PhoneIcon } from "@/components/icons";
 import { navLinks, siteConfig } from "@/lib/site";
@@ -34,11 +35,14 @@ export function Header() {
       }`}
     >
       <div className="container-px flex h-16 items-center justify-between sm:h-[4.5rem]">
-        <a href="#top" className="flex items-center" aria-label={`${siteConfig.name} home`}>
-          <Logo priority className="h-8 sm:h-9" />
-        </a>
+        <div className="flex items-center gap-3 sm:gap-4">
+          <a href="#top" className="flex shrink-0 items-center" aria-label={`${siteConfig.name} home`}>
+            <Logo priority className="h-8 sm:h-9" />
+          </a>
+          <BbbSeal />
+        </div>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-5 whitespace-nowrap xl:flex" aria-label="Primary">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -48,9 +52,10 @@ export function Header() {
               {link.label}
             </a>
           ))}
-          <a href={telHref} className="inline-flex items-center gap-2 text-sm font-semibold text-ink">
+          <a href={telHref} className="inline-flex items-center gap-2 text-sm font-semibold text-ink" aria-label={`Call ${siteConfig.phone}`}>
             <PhoneIcon className="h-4 w-4 text-ocean" />
-            {siteConfig.phone}
+            {/* Icon-only: the BBB seal took the room the number used. */}
+            <span className="sr-only">{siteConfig.phone}</span>
           </a>
           <a
             href="/login"
@@ -65,7 +70,7 @@ export function Header() {
 
         <button
           type="button"
-          className="text-ink lg:hidden"
+          className="text-ink xl:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -75,7 +80,7 @@ export function Header() {
       </div>
 
       {/* Mobile menu */}
-      <div className={`lg:hidden ${open ? "block" : "hidden"} border-t border-ink/10 bg-tan`}>
+      <div className={`xl:hidden ${open ? "block" : "hidden"} border-t border-ink/10 bg-tan`}>
         <nav className="container-px flex flex-col gap-1 py-4" aria-label="Mobile">
           {navLinks.map((link) => (
             <a
