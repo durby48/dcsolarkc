@@ -33,12 +33,12 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="process" className="sky-bg py-20 sm:py-28">
+    <section id="process" className="tint-bg py-20 sm:py-28">
       <div className="container-px">
         <div className="mx-auto max-w-2xl text-center">
           <span className="eyebrow">How It Works</span>
           <h2 className="section-heading mt-3">A simple path to solar</h2>
-          <p className="mt-5 text-lg leading-relaxed text-ink/70">
+          <p className="mt-5 text-lg leading-relaxed text-ink-soft">
             We keep the process straightforward and transparent from first call to power-on.
           </p>
         </div>
@@ -47,13 +47,13 @@ export function Process() {
           {steps.map((step) => {
             const Icon = step.icon;
             return (
-              <div key={step.n} className="relative rounded-2xl border border-ink/10 bg-white/70 p-7 shadow-card">
-                <span className="font-display text-4xl font-extrabold text-sun/40">{step.n}</span>
-                <div className="mt-3 flex h-12 w-12 items-center justify-center rounded-xl bg-ink text-sun">
+              <div key={step.n} className="relative rounded-2xl border border-hairline bg-surface p-7 shadow-card">
+                <span className="font-display text-4xl font-extrabold text-gold/45">{step.n}</span>
+                <div className="mt-3 flex h-12 w-12 items-center justify-center rounded-xl bg-evergreen text-gold-light">
                   <Icon className="h-6 w-6" />
                 </div>
-                <h3 className="mt-4 font-display text-lg font-bold text-ink">{step.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink/70">{step.description}</p>
+                <h3 className="mt-4 font-display text-lg font-bold text-evergreen">{step.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">{step.description}</p>
               </div>
             );
           })}

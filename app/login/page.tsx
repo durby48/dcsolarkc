@@ -12,11 +12,11 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
+    <main className="flex min-h-screen items-center justify-center bg-cream px-4">
       <div className="w-full max-w-sm space-y-6">
         <div className="space-y-1 text-center">
-          <h1 className="text-xl font-semibold text-gray-900">Operations sign-in</h1>
-          <p className="text-sm text-gray-500">Employee access only.</p>
+          <h1 className="font-display text-xl font-semibold text-evergreen">Operations sign-in</h1>
+          <p className="text-sm text-muted">Employee access only.</p>
         </div>
         <Suspense fallback={null}>
           <LoginForm />

@@ -6,7 +6,9 @@
 // layout.tsx nor page.tsx sets `images` by hand.
 //
 // Brand tokens are duplicated as literals here because Satori renders this
-// outside the Tailwind pipeline and only supports inline styles.
+// outside the Tailwind pipeline and only supports inline styles. They mirror
+// the truck-wrap palette in tailwind.config.ts: cream-on-evergreen, with the
+// sage + gold double stripe from the truck bed.
 
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/site";
@@ -21,13 +23,22 @@ export const alt = `${siteConfig.name} — Kansas City solar installation, remov
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const CREAM = "#FFF3E6";
-const SUN = "#FFB066";
-const OCEAN = "#5AA8CF";
-const SKY = "#9FD6F2";
-const INK = "#3D352E";
+const EVERGREEN = "#1F4D36";
+const DEEP = "#123324";
+const SAGE = "#6E8F58";
+const GOLD_LIGHT = "#C9A55C";
+const CREAM = "#F6F0E1";
 
-export default function OpengraphImage() {
+// Reverse (cream + gold) lockup from the brand pack. viewBox 974.40 x 395.40.
+const LOGO_W = 380;
+const LOGO_H = Math.round((LOGO_W * 395.4) / 974.4);
+
+export default async function OpengraphImage() {
+  const logoSvg = await fetch(
+    new URL("../public/brand/dc-solar-full-reverse-cream-gold.svg", import.meta.url),
+  ).then((res) => res.text());
+  const logoSrc = `data:image/svg+xml;base64,${btoa(logoSvg)}`;
+
   return new ImageResponse(
     (
       <div
@@ -37,60 +48,56 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: `linear-gradient(160deg, ${SKY} 0%, ${CREAM} 55%)`,
-          padding: "72px 80px",
+          position: "relative",
+          background: `linear-gradient(165deg, ${EVERGREEN} 0%, ${EVERGREEN} 55%, ${DEEP} 100%)`,
+          padding: "56px 80px 104px",
           fontFamily: "sans-serif",
+          overflow: "hidden",
         }}
       >
-        {/* Warm sun glow, echoing the hero */}
+        {/* Soft gold sun glow */}
         <div
           style={{
             position: "absolute",
-            top: -140,
-            right: -120,
-            width: 460,
-            height: 460,
-            borderRadius: "50%",
-            background: SUN,
-            opacity: 0.45,
+            top: -260,
+            right: -220,
+            width: 720,
+            height: 720,
+            backgroundImage: `radial-gradient(circle closest-side, rgba(201,165,92,0.28), rgba(201,165,92,0))`,
             display: "flex",
           }}
         />
 
+        {/* Diagonal sage + gold double stripe (the truck-bed stripe) */}
+        <div
+          style={{
+            position: "absolute",
+            left: -100,
+            bottom: 34,
+            width: 1400,
+            display: "flex",
+            flexDirection: "column",
+            transform: "rotate(-2.5deg)",
+          }}
+        >
+          <div style={{ display: "flex", height: 12, background: SAGE }} />
+          <div style={{ display: "flex", height: 8 }} />
+          <div style={{ display: "flex", height: 18, background: GOLD_LIGHT }} />
+        </div>
+
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 16,
-              fontSize: 26,
-              fontWeight: 700,
-              letterSpacing: 4,
-              textTransform: "uppercase",
-              color: INK,
-            }}
-          >
-            <div
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: "50%",
-                background: SUN,
-                display: "flex",
-              }}
-            />
-            {siteConfig.name}
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+          <img src={logoSrc} width={LOGO_W} height={LOGO_H} />
 
           <div
             style={{
               display: "flex",
-              marginTop: 44,
-              fontSize: 74,
+              marginTop: 26,
+              fontSize: 68,
               fontWeight: 800,
               lineHeight: 1.08,
-              color: INK,
-              maxWidth: 900,
+              color: CREAM,
+              maxWidth: 960,
             }}
           >
             Kansas City&apos;s Solar Pros
@@ -99,12 +106,12 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              marginTop: 28,
-              fontSize: 34,
+              marginTop: 18,
+              fontSize: 30,
               lineHeight: 1.35,
-              color: INK,
-              opacity: 0.78,
-              maxWidth: 860,
+              color: CREAM,
+              opacity: 0.82,
+              maxWidth: 940,
             }}
           >
             Residential &amp; commercial installation · Panel removal &amp;
@@ -119,10 +126,10 @@ export default function OpengraphImage() {
             justifyContent: "space-between",
             fontSize: 30,
             fontWeight: 600,
-            color: INK,
+            color: CREAM,
           }}
         >
-          <div style={{ display: "flex", color: OCEAN }}>
+          <div style={{ display: "flex", color: GOLD_LIGHT }}>
             {siteConfig.domain}
           </div>
           <div style={{ display: "flex" }}>{siteConfig.phone}</div>

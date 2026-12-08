@@ -50,12 +50,12 @@ const services: Service[] = [
 
 export function Services() {
   return (
-    <section id="services" className="sky-bg py-20 sm:py-28">
+    <section id="services" className="tint-bg py-20 sm:py-28">
       <div className="container-px">
         <div className="mx-auto max-w-2xl text-center">
           <span className="eyebrow">What We Do</span>
           <h2 className="section-heading mt-3">Solar services for every property</h2>
-          <p className="mt-5 text-lg leading-relaxed text-ink/70">
+          <p className="mt-5 text-lg leading-relaxed text-ink-soft">
             From brand-new installs to the tricky removal-and-reinstall work other companies
             avoid, DC Solar KC handles the full lifecycle of your solar system.
           </p>
@@ -68,25 +68,25 @@ export function Services() {
               <div
                 key={service.title}
                 className={`card hover:-translate-y-1 hover:shadow-card-hover ${
-                  service.featured ? "ring-2 ring-sun" : ""
+                  service.featured ? "ring-2 ring-gold" : ""
                 }`}
               >
                 {service.featured && (
-                  <span className="mb-4 inline-block rounded-full bg-sun/20 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-ink">
+                  <span className="mb-4 inline-block rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gold-dark">
                     Our Specialty
                   </span>
                 )}
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ink text-sun">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-evergreen text-gold-light">
                   <Icon className="h-7 w-7" />
                 </div>
-                <h3 className="mt-5 font-display text-xl font-bold text-ink">
+                <h3 className="mt-5 font-display text-xl font-bold text-evergreen">
                   {service.title}
                 </h3>
-                <p className="mt-3 leading-relaxed text-ink/70">{service.description}</p>
+                <p className="mt-3 leading-relaxed text-ink-soft">{service.description}</p>
                 <ul className="mt-5 space-y-2">
                   {service.points.map((point) => (
-                    <li key={point} className="flex items-center gap-2.5 text-sm text-ink/80">
-                      <CheckIcon className="h-4 w-4 shrink-0 text-ocean" />
+                    <li key={point} className="flex items-center gap-2.5 text-sm text-ink-soft">
+                      <CheckIcon className="h-4 w-4 shrink-0 text-sage" />
                       {point}
                     </li>
                   ))}
@@ -96,11 +96,11 @@ export function Services() {
           })}
         </div>
 
-        <div className="mt-12 flex items-center justify-center gap-3 rounded-2xl border border-ink/10 bg-white/70 px-6 py-5 text-center">
-          <PanelIcon className="hidden h-8 w-8 shrink-0 text-ocean sm:block" />
-          <p className="text-ink/80">
+        <div className="mt-12 flex items-center justify-center gap-3 rounded-2xl border border-hairline bg-surface px-6 py-5 text-center">
+          <PanelIcon className="hidden h-8 w-8 shrink-0 text-gold sm:block" />
+          <p className="text-ink-soft">
             Need solar taken down for a roof replacement or storm claim?{" "}
-            <a href="#contact" className="font-semibold text-ocean underline-offset-2 hover:underline">
+            <a href="#contact" className="font-semibold text-evergreen underline underline-offset-2 hover:text-gold-dark">
               We handle removals &amp; reinstalls
             </a>{" "}
             — including obsolete systems no longer supported by the manufacturer.

@@ -41,13 +41,19 @@ const benefits: Benefit[] = [
 
 export function Benefits() {
   return (
-    <section id="why-solar" className="relative overflow-hidden bg-sky-soft py-20 sm:py-28">
-      <div className="pointer-events-none absolute -right-20 top-10 h-80 w-80 rounded-full bg-sun/25 blur-3xl" />
+    <section id="why-solar" className="relative overflow-hidden bg-evergreen py-20 sm:py-28">
+      <div className="dot-bg pointer-events-none absolute inset-0" />
+      <div className="pointer-events-none absolute -right-40 -top-10 h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(closest-side,rgba(201,165,92,0.16),transparent)]" />
+      {/* Short diagonal truck stripe cutting the top-left corner */}
+      <div
+        aria-hidden="true"
+        className="truck-stripe pointer-events-none absolute -left-24 top-14 w-80 -rotate-[24deg] opacity-90 sm:w-96"
+      />
       <div className="container-px relative">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="eyebrow">Why Go Solar</span>
-          <h2 className="section-heading mt-3">The bright side of going solar</h2>
-          <p className="mt-5 text-lg leading-relaxed text-ink/70">
+          <span className="eyebrow eyebrow-on-dark">Why Go Solar</span>
+          <h2 className="section-heading mt-3 text-cream">The bright side of going solar</h2>
+          <p className="mt-5 text-lg leading-relaxed text-cream/80">
             Switching to solar is one of the smartest long-term investments you can make for your
             property — here&apos;s what it delivers.
           </p>
@@ -59,21 +65,21 @@ export function Benefits() {
             return (
               <div
                 key={benefit.title}
-                className="rounded-2xl border border-ink/10 bg-white/70 p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover"
+                className="rounded-2xl border border-cream/10 bg-surface p-7 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover"
               >
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sun text-ink">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-evergreen text-gold-light">
                   <Icon className="h-7 w-7" />
                 </div>
-                <h3 className="mt-5 font-display text-lg font-bold text-ink">{benefit.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink/70">{benefit.description}</p>
+                <h3 className="mt-5 font-display text-lg font-bold text-evergreen">{benefit.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">{benefit.description}</p>
               </div>
             );
           })}
         </div>
 
-        <div className="mt-12 rounded-2xl border border-sun/40 bg-sun/15 p-6 text-center">
-          <p className="text-ink/85">
-            <span className="font-semibold text-ink">Federal &amp; local incentives</span> can
+        <div className="mt-12 rounded-2xl border border-gold-light/40 bg-deep/40 p-6 text-center">
+          <p className="text-cream/85">
+            <span className="font-semibold text-gold-light">Federal &amp; local incentives</span> can
             significantly reduce the cost of going solar. We&apos;ll help you understand what you
             qualify for during your free consultation.
           </p>
