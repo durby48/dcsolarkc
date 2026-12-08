@@ -70,12 +70,13 @@ export async function POST(request: Request) {
 
   const subject = `Payment receipt ${number} — ${siteConfig.name}`;
   const html = `
-    <div style="font-family:system-ui,sans-serif;color:#222;max-width:520px">
-      <h2 style="color:#1f6f8b;margin:0 0 12px">Payment receipt</h2>
+    <div style="font-family:system-ui,sans-serif;color:#1F2A24;max-width:520px">
+      <h2 style="color:#1F4D36;margin:0 0 12px">Payment receipt</h2>
+      <div style="height:3px;background:#6E8F58;margin:0 0 2px"></div><div style="height:4px;background:#94702C;margin:0 0 16px"></div>
       <p>Hi ${escapeHtml(customer || "there")},</p>
       <p>Thank you for your payment${amountStr ? ` of <strong>${amountStr}</strong>` : ""}.
       Your receipt <strong>${escapeHtml(number)}</strong> is attached as a PDF.</p>
-      <p style="color:#666">— ${escapeHtml(siteConfig.name)}</p>
+      <p style="color:#4A5550">— ${escapeHtml(siteConfig.name)}</p>
     </div>`;
 
   const sent = await sendReceiptEmail({ to, subject, html, pdfBase64, filename });
