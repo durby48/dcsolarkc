@@ -26,7 +26,7 @@ app/                 App Router pages, layout, API routes, sitemap/robots
 components/          UI sections (Header, Hero, Services, QuoteForm, etc.)
 lib/                 Site config, validation, email, Supabase clients
   supabase/          Browser + server Supabase clients
-public/              logo.png (official KC skyline mark) + icon.svg
+public/              brand/ (truck-wrap logo SVGs), icon.svg, apple-touch-icon.png
 styles/              Global Tailwind styles + brand tokens
 types/               Database + quote types
 ```
@@ -154,21 +154,40 @@ git remote set-url origin git@github.com:<owner>/<repo>.git
 
 ## Branding
 
-Logo: `public/logo.png` — the official DC Solar KC Kansas City–skyline wordmark
-(black art on a transparent background; auto-inverted to white on dark sections via
-`components/Logo.tsx`). `public/logo-original.png` keeps the untouched source.
+Palette and logos come from the **"Evergreen & Dark Gold" truck wrap** (Dec 2026).
 
-| Token      | Hex       | Use                              |
-| ---------- | --------- | -------------------------------- |
-| Cream      | `#FFF3E6` | Page background                  |
-| Tan        | `#ECD9BE` | Header + alternating sections    |
-| Tan Deep   | `#D9BF98` | Footer surface                   |
-| Sky        | `#9FD6F2` | Hero/contact pastel-blue surface |
-| Sky Soft   | `#DCEFFB` | Soft blue section background      |
-| Ocean      | `#5AA8CF` | Links / secondary accents        |
-| Sun        | `#FFB066` | Primary CTA / accents            |
-| Sun Light  | `#FFD3A6` | Soft highlights                  |
-| Ink        | `#3D352E` | Text + dark icon tiles (warm brown) |
+Logos live in `public/brand/` (SVG masters from the brand pack), rendered by
+`components/Logo.tsx`:
+
+- `dc-solar-full-evergreen-gold.svg` — skyline + wordmark lockup for light grounds
+- `dc-solar-full-reverse-cream-gold.svg` — the same on evergreen/deep grounds (`<Logo onDark />`)
+- `dc-solar-wordmark-*-gold-sun.svg` — wordmark only with the gold sun arc (`<Logo variant="wordmark" />`)
+- `dc-solar-mark-sun-evergreen.svg` — square sun mark (also `public/icon.svg`); `public/apple-touch-icon.png` is the 180px version
+- `dc-solar-skyline-evergreen.svg` — skyline-only crop used as the tonal footer skyline
+- `dc-solar-full-evergreen-gold-1600w.png` — raster lockup for JSON-LD
+
+`public/logo.png` / `public/logo-original.png` are the old black skyline art; the site no
+longer uses them, but they stay in place for anything that still links them (e.g. emails).
+
+| Token (Tailwind) | Hex       | Use |
+| ---------------- | --------- | --- |
+| `evergreen`      | `#1F4D36` | Lead brand colour: headings, header/hero grounds, primary buttons (cream text) |
+| `deep`           | `#123324` | Darkest ground: footer, deep panels |
+| `sage`           | `#6E8F58` | Stripes, rules, icons — decorative / large text only (3.9:1 on cream) |
+| `gold`           | `#94702C` | Antique gold: rules, icons, large accents on light grounds (3.9:1 on cream) |
+| `gold-dark`      | `#7A5C22` | Small gold text on light grounds (eyebrows, asterisks) |
+| `gold-light`     | `#C9A55C` | Gold on evergreen/deep; CTA fill (`.btn-gold`) under dark ink text — never white text on gold |
+| `cream`          | `#F6F0E1` | Page background; text on dark grounds |
+| `cream-deep`     | `#EDE4CE` | Warm tint for alternating sections (`.tint-bg`) |
+| `surface`        | `#FFFDF7` | Cards and inputs |
+| `hairline`       | `#E3D9C3` | Borders and dividers |
+| `ink`            | `#1F2A24` | Body text |
+| `ink-soft`       | `#3E4A42` | Secondary text |
+| `muted`          | `#5E6B62` | Small print, labels |
+
+Recurring accent: `.truck-stripe` (in `styles/globals.css`) — a sage band over a slightly
+thicker gold band, rotated for the diagonal truck-bed look in the hero, used thin as the
+footer's top rule, and in miniature before every `.eyebrow`.
 
 ## Notes
 

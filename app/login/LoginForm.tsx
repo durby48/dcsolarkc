@@ -43,7 +43,7 @@ export function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="w-full max-w-sm space-y-4">
       <div className="space-y-1">
-        <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="email" className="block text-sm font-medium text-ink">
           Email
         </label>
         <input
@@ -53,11 +53,11 @@ export function LoginForm() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-gray-900 focus:outline-none"
+          className="w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink focus:border-evergreen focus:outline-none focus:ring-2 focus:ring-evergreen/25"
         />
       </div>
       <div className="space-y-1">
-        <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="password" className="block text-sm font-medium text-ink">
           Password
         </label>
         <input
@@ -67,14 +67,14 @@ export function LoginForm() {
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-gray-900 focus:outline-none"
+          className="w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink focus:border-evergreen focus:outline-none focus:ring-2 focus:ring-evergreen/25"
         />
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
       <button
         type="submit"
         disabled={busy}
-        className="w-full rounded-md bg-gray-900 px-4 py-2 font-medium text-white disabled:opacity-50"
+        className="w-full rounded-md bg-evergreen px-4 py-2 font-medium text-cream transition-colors hover:bg-deep disabled:opacity-50"
       >
         {busy ? "Signing in…" : "Sign in"}
       </button>

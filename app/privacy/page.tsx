@@ -29,14 +29,14 @@ const sections = [
 
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="scroll-mt-28 font-display text-2xl font-bold text-ink">
+    <h2 id={id} className="scroll-mt-28 font-display text-2xl font-bold text-evergreen">
       {children}
     </h2>
   );
 }
 
 function H3({ children }: { children: React.ReactNode }) {
-  return <h3 className="mt-6 font-display text-lg font-semibold text-ink">{children}</h3>;
+  return <h3 className="mt-6 font-display text-lg font-semibold text-evergreen">{children}</h3>;
 }
 
 export default function PrivacyPage() {
@@ -44,40 +44,40 @@ export default function PrivacyPage() {
 
   return (
     <>
-      <header className="border-b border-ink/10 bg-tan">
+      <header className="bg-evergreen">
         <div className="container-px flex h-20 items-center justify-between">
           <a href="/" className="flex items-center" aria-label={`${siteConfig.name} home`}>
-            <Logo className="h-10" />
+            <Logo onDark className="h-12" />
           </a>
-          <a href="/" className="text-sm font-semibold text-ocean hover:underline">
+          <a href="/" className="text-sm font-semibold text-gold-light hover:underline">
             &larr; Back to {siteConfig.domain}
           </a>
         </div>
       </header>
 
-      <main className="bg-white">
+      <main className="bg-surface">
         <div className="container-px py-14 lg:py-20">
           <div className="mx-auto max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-wide text-ocean">Legal</p>
-            <h1 className="mt-2 font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">
+            <p className="text-sm font-semibold uppercase tracking-wide text-gold-dark">Legal</p>
+            <h1 className="mt-2 font-display text-4xl font-bold leading-tight text-evergreen sm:text-5xl">
               Privacy Policy
             </h1>
-            <p className="mt-4 text-ink/70">
+            <p className="mt-4 text-ink-soft">
               Effective date: <strong className="text-ink">{EFFECTIVE_DATE}</strong>
             </p>
-            <p className="mt-6 leading-relaxed text-ink/80">
+            <p className="mt-6 leading-relaxed text-ink-soft">
               {siteConfig.legalName} (doing business as {siteConfig.name}) respects your privacy. This
               policy explains what personal information we collect, why we collect it, how we use and
               share it, and the choices you have. It is written in plain language on purpose — if
               anything here is unclear, contact us using the details in section 13.
             </p>
 
-            <nav aria-label="Contents" className="mt-10 rounded-2xl border border-ink/10 bg-tan/40 p-6">
-              <p className="text-sm font-semibold uppercase tracking-wide text-ink">Contents</p>
+            <nav aria-label="Contents" className="mt-10 rounded-2xl border border-hairline bg-cream p-6">
+              <p className="text-sm font-semibold uppercase tracking-wide text-evergreen">Contents</p>
               <ol className="mt-3 grid gap-1.5 text-sm sm:grid-cols-2">
                 {sections.map((s) => (
                   <li key={s.id}>
-                    <a href={`#${s.id}`} className="text-ocean hover:underline">
+                    <a href={`#${s.id}`} className="font-medium text-evergreen underline decoration-gold/50 underline-offset-2 hover:text-gold-dark">
                       {s.title}
                     </a>
                   </li>
@@ -85,7 +85,7 @@ export default function PrivacyPage() {
               </ol>
             </nav>
 
-            <div className="mt-12 space-y-12 leading-relaxed text-ink/80">
+            <div className="mt-12 space-y-12 leading-relaxed text-ink-soft">
               {/* 1 */}
               <section className="space-y-4">
                 <H2 id="scope">1. Who we are and what this policy covers</H2>
@@ -99,7 +99,7 @@ export default function PrivacyPage() {
                 <ul className="list-disc space-y-1.5 pl-6">
                   <li>
                     <strong>Our website</strong> at{" "}
-                    <a href={siteConfig.url} className="text-ocean hover:underline">
+                    <a href={siteConfig.url} className="font-medium text-evergreen underline decoration-gold/50 underline-offset-2 hover:text-gold-dark">
                       {siteConfig.domain}
                     </a>
                     , including the quote request form.
@@ -262,7 +262,7 @@ export default function PrivacyPage() {
                 </p>
                 <p>
                   Full texting terms, including STOP/HELP keywords, are in our{" "}
-                  <a href="/sms-terms" className="text-ocean hover:underline">
+                  <a href="/sms-terms" className="font-medium text-evergreen underline decoration-gold/50 underline-offset-2 hover:text-gold-dark">
                     SMS Terms &amp; Conditions
                   </a>
                   .
@@ -511,13 +511,13 @@ export default function PrivacyPage() {
                   <p>{siteConfig.baseCity}</p>
                   <p>
                     Email:{" "}
-                    <a href={`mailto:${siteConfig.email}`} className="text-ocean hover:underline">
+                    <a href={`mailto:${siteConfig.email}`} className="font-medium text-evergreen underline decoration-gold/50 underline-offset-2 hover:text-gold-dark">
                       {siteConfig.email}
                     </a>
                   </p>
                   <p>
                     Phone:{" "}
-                    <a href={phoneHref} className="text-ocean hover:underline">
+                    <a href={phoneHref} className="font-medium text-evergreen underline decoration-gold/50 underline-offset-2 hover:text-gold-dark">
                       {siteConfig.phone}
                     </a>
                   </p>

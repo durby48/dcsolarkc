@@ -25,9 +25,10 @@ export function SignOutButton() {
         zIndex: 2147483647,
         padding: "6px 12px",
         borderRadius: 8,
-        border: "1px solid rgba(255,255,255,0.2)",
-        background: "rgba(10,20,31,0.85)",
-        color: "#e8f0f8",
+        // Brand tokens (truck-wrap palette): deep green ground, cream text.
+        border: "1px solid rgba(246,240,225,0.25)",
+        background: "rgba(18,51,36,0.88)",
+        color: "#F6F0E1",
         font: "12px ui-sans-serif, system-ui, sans-serif",
         cursor: "pointer",
       }}

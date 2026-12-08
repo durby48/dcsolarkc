@@ -56,9 +56,11 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} — Kansas City Solar Installation & Panel Removal`,
     description: siteConfig.description,
   },
+  // Sun mark from the truck-wrap brand pack (public/brand/, public/icon.svg).
+  // iOS ignores SVG touch icons, so the home-screen icon is a 180px PNG.
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/icon.svg" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   // NOTE: no canonical here on purpose. Metadata is inherited, so a canonical
   // set on the layout would stamp the homepage URL onto EVERY route (/login,
@@ -71,7 +73,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ECD9BE",
+  // Evergreen — matches the site header so the mobile browser chrome blends in.
+  themeColor: "#1F4D36",
   width: "device-width",
   initialScale: 1,
 };

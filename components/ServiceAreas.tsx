@@ -9,12 +9,12 @@ import { serviceAreas, siteConfig } from "@/lib/site";
  */
 export function ServiceAreas() {
   return (
-    <section id="service-area" className="sky-bg py-20 sm:py-28">
+    <section id="service-area" className="tint-bg py-20 sm:py-28">
       <div className="container-px">
         <div className="mx-auto max-w-2xl text-center">
           <span className="eyebrow">Where We Work</span>
           <h2 className="section-heading mt-3">Areas we serve</h2>
-          <p className="mt-5 text-lg leading-relaxed text-ink/70">
+          <p className="mt-5 text-lg leading-relaxed text-ink-soft">
             We&apos;re based in {siteConfig.baseCity} and cover the greater Kansas City
             metro on both sides of the state line. Don&apos;t see your town? Reach out
             anyway — if we can get there, we will.
@@ -26,19 +26,19 @@ export function ServiceAreas() {
           <AreaCard state="Kansas" cities={serviceAreas.kansas} />
         </div>
 
-        <p className="mt-10 text-center text-ink/75">
+        <p className="mt-10 text-center text-ink-soft">
           Installing new solar or need panels removed and reinstalled for a roof
           replacement?{" "}
           <a
             href="#contact"
-            className="font-semibold text-ocean underline-offset-2 hover:underline"
+            className="font-semibold text-evergreen underline underline-offset-2 hover:text-gold-dark"
           >
             Get a free quote
           </a>{" "}
           — or call{" "}
           <a
             href={`tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`}
-            className="font-semibold text-ocean underline-offset-2 hover:underline"
+            className="font-semibold text-evergreen underline underline-offset-2 hover:text-gold-dark"
           >
             {siteConfig.phone}
           </a>
@@ -59,12 +59,12 @@ function AreaCard({
   return (
     <div className="card">
       <div className="flex items-center gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-ink text-sun">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-evergreen text-gold-light">
           <MapPinIcon className="h-5 w-5" />
         </span>
-        <h3 className="font-display text-xl font-bold text-ink">{state}</h3>
+        <h3 className="font-display text-xl font-bold text-evergreen">{state}</h3>
       </div>
-      <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-ink/80">
+      <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-ink-soft">
         {cities.map((city) => (
           <li key={city}>{city}</li>
         ))}

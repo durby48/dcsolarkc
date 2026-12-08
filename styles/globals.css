@@ -2,15 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+/* DC Solar brand palette — "Evergreen & Dark Gold" truck wrap (Dec 2026).
+   Mirrors tailwind.config.ts for the few places that need raw CSS. */
 :root {
-  --color-cream: #fff3e6;
-  --color-tan: #ecd9be;
-  --color-tan-deep: #d9bf98;
-  --color-sky: #9fd6f2;
-  --color-sky-soft: #dceffb;
-  --color-ocean: #5aa8cf;
-  --color-sun: #ffb066;
-  --color-ink: #3d352e;
+  --color-evergreen: #1f4d36;
+  --color-deep: #123324;
+  --color-sage: #6e8f58;
+  --color-gold: #94702c;
+  --color-gold-dark: #7a5c22;
+  --color-gold-light: #c9a55c;
+  --color-cream: #f6f0e1;
+  --color-cream-deep: #ede4ce;
+  --color-surface: #fffdf7;
+  --color-hairline: #e3d9c3;
+  --color-ink: #1f2a24;
+  --color-ink-soft: #3e4a42;
+  --color-muted: #5e6b62;
 }
 
 html {
@@ -31,37 +38,105 @@ body {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-cream focus-visible:ring-sun;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-cream focus-visible:ring-gold;
   }
 
+  /* Evergreen fill, cream text — the default call to action on light grounds. */
   .btn-primary {
-    @apply btn bg-sun text-ink shadow-glow hover:bg-[#ffa24d] hover:-translate-y-0.5;
+    @apply btn bg-evergreen text-cream shadow-glow hover:bg-deep hover:-translate-y-0.5;
+  }
+
+  /* Gold fill under DARK ink text — the call to action on evergreen/deep grounds.
+     Never put white/cream text on gold. */
+  .btn-gold {
+    @apply btn bg-gold-light text-ink shadow-glow-gold hover:brightness-110 hover:-translate-y-0.5;
   }
 
   .btn-secondary {
-    @apply btn border border-ink/20 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-cream;
+    @apply btn border border-evergreen/30 bg-transparent text-evergreen hover:border-evergreen hover:bg-evergreen hover:text-cream;
   }
 
+  /* Outline button for evergreen/deep grounds. */
+  .btn-outline-light {
+    @apply btn border border-cream/40 bg-transparent text-cream hover:border-cream hover:bg-cream hover:text-evergreen;
+  }
+
+  /* Small caps label with a mini sage + gold truck stripe in front of it.
+     Small gold text uses the darker #7A5C22 to keep 4.5:1 on cream. */
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.2em] text-ocean;
+    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark;
+  }
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 1.75rem;
+    height: 7px;
+    transform: skewX(-24deg);
+    background: linear-gradient(
+      180deg,
+      var(--color-sage) 0 2px,
+      transparent 2px 4px,
+      var(--color-gold) 4px 7px
+    );
+  }
+
+  /* Eyebrow variant for evergreen/deep grounds. */
+  .eyebrow-on-dark {
+    @apply text-gold-light;
+  }
+  .eyebrow-on-dark::before {
+    background: linear-gradient(
+      180deg,
+      var(--color-sage) 0 2px,
+      transparent 2px 4px,
+      var(--color-gold-light) 4px 7px
+    );
   }
 
   .section-heading {
-    @apply font-display text-3xl font-bold leading-tight text-ink sm:text-4xl lg:text-[2.75rem];
+    @apply font-display text-3xl font-bold leading-tight text-evergreen sm:text-4xl lg:text-[2.75rem];
   }
 
   .card {
-    @apply rounded-2xl border border-ink/10 bg-white/70 p-7 shadow-card backdrop-blur-sm transition-all duration-300;
+    @apply rounded-2xl border border-hairline bg-surface p-7 shadow-card transition-all duration-300;
   }
 }
 
-/* Soft sky-to-cream wash used behind bright sections */
-.sky-bg {
-  background-image: linear-gradient(180deg, var(--color-sky-soft) 0%, var(--color-cream) 100%);
+/* Warm cream wash used behind alternating light sections. */
+.tint-bg {
+  background-image: linear-gradient(180deg, var(--color-cream-deep) 0%, var(--color-cream) 100%);
 }
 
-/* Soft dotted texture accent */
+/* Fine dotted texture for evergreen grounds. */
 .dot-bg {
-  background-image: radial-gradient(rgba(61, 53, 46, 0.06) 1.2px, transparent 1.3px);
+  background-image: radial-gradient(rgba(246, 240, 225, 0.07) 1.2px, transparent 1.3px);
   background-size: 18px 18px;
+}
+
+/* The truck-bed stripe: a sage band over a slightly thicker gold band.
+   Size it with width/height via utilities; rotate it for the diagonal look.
+   Default gold is the on-dark gold; add .truck-stripe-light on cream grounds. */
+.truck-stripe {
+  --stripe-sage: 10px;
+  --stripe-gap: 6px;
+  --stripe-gold: 14px;
+  --stripe-gold-color: var(--color-gold-light);
+  height: calc(var(--stripe-sage) + var(--stripe-gap) + var(--stripe-gold));
+  background: linear-gradient(
+    180deg,
+    var(--color-sage) 0 var(--stripe-sage),
+    transparent var(--stripe-sage) calc(var(--stripe-sage) + var(--stripe-gap)),
+    var(--stripe-gold-color) calc(var(--stripe-sage) + var(--stripe-gap)) 100%
+  );
+}
+
+.truck-stripe-light {
+  --stripe-gold-color: var(--color-gold);
+}
+
+/* Thin version used as a section rule (e.g. the top edge of the footer). */
+.truck-stripe-thin {
+  --stripe-sage: 3px;
+  --stripe-gap: 3px;
+  --stripe-gold: 5px;
 }

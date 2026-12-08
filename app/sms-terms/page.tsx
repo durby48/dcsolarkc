@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const EFFECTIVE_DATE = "August 23, 2026";
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="font-display text-xl font-bold text-ink">{children}</h2>;
+  return <h2 className="font-display text-xl font-bold text-evergreen">{children}</h2>;
 }
 
 export default function SmsTermsPage() {
@@ -20,29 +20,29 @@ export default function SmsTermsPage() {
 
   return (
     <>
-      <header className="border-b border-ink/10 bg-tan">
+      <header className="bg-evergreen">
         <div className="container-px flex h-20 items-center justify-between">
           <a href="/" className="flex items-center" aria-label={`${siteConfig.name} home`}>
-            <Logo className="h-10" />
+            <Logo onDark className="h-12" />
           </a>
-          <a href="/" className="text-sm font-semibold text-ocean hover:underline">
+          <a href="/" className="text-sm font-semibold text-gold-light hover:underline">
             &larr; Back to {siteConfig.domain}
           </a>
         </div>
       </header>
 
-      <main className="bg-white">
+      <main className="bg-surface">
         <div className="container-px py-14 lg:py-20">
           <div className="mx-auto max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-wide text-ocean">Legal</p>
-            <h1 className="mt-2 font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">
+            <p className="text-sm font-semibold uppercase tracking-wide text-gold-dark">Legal</p>
+            <h1 className="mt-2 font-display text-4xl font-bold leading-tight text-evergreen sm:text-5xl">
               SMS Terms &amp; Conditions
             </h1>
-            <p className="mt-4 text-ink/70">
+            <p className="mt-4 text-ink-soft">
               Effective date: <strong className="text-ink">{EFFECTIVE_DATE}</strong>
             </p>
 
-            <div className="mt-10 space-y-10 leading-relaxed text-ink/80">
+            <div className="mt-10 space-y-10 leading-relaxed text-ink-soft">
               <section className="space-y-4">
                 <H2>Who is sending</H2>
                 <p>
@@ -53,11 +53,11 @@ export default function SmsTermsPage() {
                 </p>
                 <p>
                   Contact us any time at{" "}
-                  <a href={phoneHref} className="text-ocean hover:underline">
+                  <a href={phoneHref} className="font-medium text-evergreen underline decoration-gold/50 underline-offset-2 hover:text-gold-dark">
                     {siteConfig.phone}
                   </a>{" "}
                   or{" "}
-                  <a href={`mailto:${siteConfig.email}`} className="text-ocean hover:underline">
+                  <a href={`mailto:${siteConfig.email}`} className="font-medium text-evergreen underline decoration-gold/50 underline-offset-2 hover:text-gold-dark">
                     {siteConfig.email}
                   </a>
                   .
@@ -113,7 +113,7 @@ export default function SmsTermsPage() {
                   </li>
                   <li>
                     <strong>Reply HELP</strong> for help, or call{" "}
-                    <a href={phoneHref} className="text-ocean hover:underline">
+                    <a href={phoneHref} className="font-medium text-evergreen underline decoration-gold/50 underline-offset-2 hover:text-gold-dark">
                       {siteConfig.phone}
                     </a>
                     .
@@ -136,7 +136,7 @@ export default function SmsTermsPage() {
                   marketing or promotional purposes. Text-messaging originator opt-in data and
                   consent will not be shared with any third parties, excluding aggregators and
                   providers of the text-messaging services. See our{" "}
-                  <a href="/privacy" className="text-ocean hover:underline">
+                  <a href="/privacy" className="font-medium text-evergreen underline decoration-gold/50 underline-offset-2 hover:text-gold-dark">
                     Privacy Policy
                   </a>{" "}
                   for full details on how we handle personal information.
@@ -148,7 +148,7 @@ export default function SmsTermsPage() {
                 <p>
                   We may update these terms as our services or the law change; the effective date above
                   shows the latest revision. Questions? Contact{" "}
-                  <a href={`mailto:${siteConfig.email}`} className="text-ocean hover:underline">
+                  <a href={`mailto:${siteConfig.email}`} className="font-medium text-evergreen underline decoration-gold/50 underline-offset-2 hover:text-gold-dark">
                     {siteConfig.email}
                   </a>
                   .

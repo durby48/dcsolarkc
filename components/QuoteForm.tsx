@@ -19,7 +19,7 @@ const propertyOptions = ["Residential", "Commercial", "Other"];
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputClasses =
-  "w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink placeholder-ink/40 shadow-sm outline-none transition focus:border-ocean focus:ring-2 focus:ring-ocean/30";
+  "w-full rounded-xl border border-hairline bg-surface px-4 py-3 text-ink placeholder-muted/70 shadow-sm outline-none transition focus:border-evergreen focus:ring-2 focus:ring-evergreen/25";
 const labelClasses = "mb-1.5 block text-sm font-medium text-ink";
 
 export function QuoteForm() {
@@ -84,14 +84,14 @@ export function QuoteForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-ocean/30 bg-white p-8 text-center shadow-card">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-ocean/15 text-ocean">
+      <div className="rounded-2xl border border-sage/40 bg-surface p-8 text-center shadow-card">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage/15 text-evergreen">
           <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M4 12.5l5 5 11-11" />
           </svg>
         </div>
-        <h3 className="mt-4 font-display text-2xl font-bold text-ink">Request received!</h3>
-        <p className="mt-2 text-ink/70">{message}</p>
+        <h3 className="mt-4 font-display text-2xl font-bold text-evergreen">Request received!</h3>
+        <p className="mt-2 text-ink-soft">{message}</p>
         <button
           type="button"
           onClick={() => {
@@ -109,13 +109,13 @@ export function QuoteForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative rounded-2xl border border-ink/10 bg-white/90 p-6 shadow-card sm:p-8"
+      className="relative rounded-2xl border border-hairline bg-surface p-6 shadow-card sm:p-8"
       noValidate
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={labelClasses}>
-            Name <span className="text-sun">*</span>
+            Name <span className="text-gold-dark">*</span>
           </label>
           <input id="name" name="name" type="text" required autoComplete="name" className={inputClasses} placeholder="Jane Doe" />
           {fieldErrors.name && <p className="mt-1 text-sm text-red-600">{fieldErrors.name}</p>}
@@ -123,7 +123,7 @@ export function QuoteForm() {
 
         <div>
           <label htmlFor="email" className={labelClasses}>
-            Email <span className="text-sun">*</span>
+            Email <span className="text-gold-dark">*</span>
           </label>
           <input id="email" name="email" type="email" required autoComplete="email" className={inputClasses} placeholder="jane@email.com" />
           {fieldErrors.email && <p className="mt-1 text-sm text-red-600">{fieldErrors.email}</p>}
@@ -131,7 +131,7 @@ export function QuoteForm() {
 
         <div>
           <label htmlFor="phone" className={labelClasses}>
-            Phone <span className="text-sun">*</span>
+            Phone <span className="text-gold-dark">*</span>
           </label>
           <input id="phone" name="phone" type="tel" required autoComplete="tel" className={inputClasses} placeholder="(816) 555-1234" />
           {fieldErrors.phone && <p className="mt-1 text-sm text-red-600">{fieldErrors.phone}</p>}
@@ -168,8 +168,8 @@ export function QuoteForm() {
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="is_insurance_claim" className="flex items-center gap-3 rounded-xl border border-ink/15 bg-cream/50 px-4 py-3 text-sm text-ink">
-            <input id="is_insurance_claim" name="is_insurance_claim" type="checkbox" className="h-5 w-5 rounded border-ink/30 text-ocean focus:ring-ocean/40" />
+          <label htmlFor="is_insurance_claim" className="flex items-center gap-3 rounded-xl border border-hairline bg-cream/50 px-4 py-3 text-sm text-ink">
+            <input id="is_insurance_claim" name="is_insurance_claim" type="checkbox" className="h-5 w-5 rounded border-muted/50 accent-evergreen focus:ring-evergreen/40" />
             This is related to an insurance claim or roof replacement
           </label>
         </div>
@@ -180,13 +180,13 @@ export function QuoteForm() {
         <div className="sm:col-span-2">
           <label
             htmlFor="sms_consent"
-            className="flex items-start gap-3 rounded-xl border border-ink/15 bg-cream/50 px-4 py-3 text-sm text-ink/80"
+            className="flex items-start gap-3 rounded-xl border border-hairline bg-cream/50 px-4 py-3 text-sm text-ink-soft"
           >
             <input
               id="sms_consent"
               name="sms_consent"
               type="checkbox"
-              className="mt-0.5 h-5 w-5 shrink-0 rounded border-ink/30 text-ocean focus:ring-ocean/40"
+              className="mt-0.5 h-5 w-5 shrink-0 rounded border-muted/50 accent-evergreen focus:ring-evergreen/40"
             />
             <span>
               I agree to receive conversational and transactional text messages from DC
@@ -194,11 +194,11 @@ export function QuoteForm() {
               Message frequency varies. Message and data rates may apply. Reply STOP to
               opt out or HELP for assistance. Consent is not a condition of purchase.
               View our{" "}
-              <a href="/privacy" className="text-ocean underline hover:text-ocean/80">
+              <a href="/privacy" className="font-medium text-evergreen underline hover:text-gold-dark">
                 Privacy Policy
               </a>{" "}
               and{" "}
-              <a href="/sms-terms" className="text-ocean underline hover:text-ocean/80">
+              <a href="/sms-terms" className="font-medium text-evergreen underline hover:text-gold-dark">
                 SMS Terms &amp; Conditions
               </a>
               .
@@ -245,7 +245,7 @@ export function QuoteForm() {
             ? "Checking you're not a robot…"
             : "Request My Free Quote"}
       </button>
-      <p className="mt-3 text-center text-xs text-ink/55">
+      <p className="mt-3 text-center text-xs text-muted">
         We&apos;ll never share your information. Expect a reply within 1–2 business days.
       </p>
     </form>

@@ -86,8 +86,9 @@ const business = {
   url: siteConfig.url,
   telephone: siteConfig.phone,
   email: siteConfig.email,
-  image: `${siteConfig.url}/logo.png`,
-  logo: `${siteConfig.url}/logo.png`,
+  // Raster lockup from the truck-wrap brand pack (crawlers handle PNG best).
+  image: `${siteConfig.url}/brand/dc-solar-full-evergreen-gold-1600w.png`,
+  logo: `${siteConfig.url}/brand/dc-solar-full-evergreen-gold-1600w.png`,
   priceRange: "$$",
   currenciesAccepted: "USD",
   founder: {
