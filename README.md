@@ -26,7 +26,7 @@ app/                 App Router pages, layout, API routes, sitemap/robots
 components/          UI sections (Header, Hero, Services, QuoteForm, etc.)
 lib/                 Site config, validation, email, Supabase clients
   supabase/          Browser + server Supabase clients
-public/              brand/ (truck-wrap logo SVGs), icon.svg, apple-touch-icon.png
+public/              brand/ (truck-wrap logo SVGs), favicon.ico, icon.svg, icon-192/512.png, apple-touch-icon.png
 styles/              Global Tailwind styles + brand tokens
 types/               Database + quote types
 ```
@@ -162,7 +162,7 @@ Logos live in `public/brand/` (SVG masters from the brand pack), rendered by
 - `dc-solar-full-evergreen-gold.svg` — skyline + wordmark lockup for light grounds
 - `dc-solar-full-reverse-cream-gold.svg` — the same on evergreen/deep grounds (`<Logo onDark />`)
 - `dc-solar-wordmark-*-gold-sun.svg` — wordmark only with the gold sun arc (`<Logo variant="wordmark" />`)
-- `dc-solar-mark-sun-evergreen.svg` — square sun mark (also `public/icon.svg`); `public/apple-touch-icon.png` is the 180px version
+- `public/icon.svg`, `favicon.ico` (16/32/48), `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — the square cream logo (gold skyline + dot, evergreen letters) that Google Search shows; source `dc-solar-square-cream-goldskyline.svg` in the brand pack. `brand/dc-solar-mark-sun-evergreen.svg` is the plain sun mark.
 - `dc-solar-skyline-evergreen.svg` — skyline-only crop used as the tonal footer skyline
 - `dc-solar-full-evergreen-gold-1600w.png` — raster lockup for JSON-LD
 
