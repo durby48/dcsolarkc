@@ -56,10 +56,17 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} — Kansas City Solar Installation & Panel Removal`,
     description: siteConfig.description,
   },
-  // Sun mark from the truck-wrap brand pack (public/brand/, public/icon.svg).
-  // iOS ignores SVG touch icons, so the home-screen icon is a 180px PNG.
+  // Square logo on cream (gold skyline + sun dot, evergreen letters) — this is
+  // what Google Search shows next to the site. Google prefers a raster icon in
+  // multiples of 48px, so the .ico (16/32/48) and 192/512 PNGs come first; the
+  // SVG is for modern browsers. iOS ignores SVG touch icons → 180px PNG.
   icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   // NOTE: no canonical here on purpose. Metadata is inherited, so a canonical
