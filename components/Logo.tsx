@@ -20,14 +20,14 @@ const ART = {
   full: {
     light: "/brand/dc-solar-full-evergreen-gold.svg",
     dark: "/brand/dc-solar-full-reverse-cream-gold.svg",
-    width: 974, // viewBox 974.40 x 395.40
-    height: 395,
+    width: 936, // viewBox 935.95 x 357.9
+    height: 358,
   },
   wordmark: {
     light: "/brand/dc-solar-wordmark-evergreen-gold-sun.svg",
     dark: "/brand/dc-solar-wordmark-reverse-cream-gold-sun.svg",
-    width: 958, // viewBox 957.60 x 232.16
-    height: 232,
+    width: 923, // viewBox 923 x 202.35
+    height: 202,
   },
 } as const;
 

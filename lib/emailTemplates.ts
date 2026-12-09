@@ -36,12 +36,48 @@ function prettyDate(s: string | null | undefined): string {
 const IS_DC = siteConfig.domain.includes("dcsolarkc");
 /** The per-company word for a `job` (DC Solar) / `event` (Mobile Mulligans). */
 const SCHED_NOUN = IS_DC ? "job" : "event";
-const BRAND = {
-  accent: IS_DC ? "#1f6f8b" : "#c9a227",
-  accentDark: IS_DC ? "#16505f" : "#9e7d18",
-  logoUrl: `${siteConfig.url}${IS_DC ? "/logo.png" : "/logo.svg"}`,
-  reviewUrl: process.env.REVIEW_URL || siteConfig.reviewUrl,
-};
+// DC Solar uses the truck-wrap palette (2026-12-08): an evergreen header with the
+// cream + gold logo, a sage/gold stripe, a gold review button with dark text and a
+// deep-green footer. Mobile Mulligans keeps its own gold scheme.
+const BRAND = IS_DC
+  ? {
+      accent: "#1F4D36", // evergreen: header + links
+      accentDark: "#123324", // deep: footer
+      stripeTop: "#6E8F58", // sage
+      stripeBottom: "#94702C", // antique gold
+      buttonBg: "#C9A55C", // gold — carries dark text, never white
+      buttonText: "#1F2A24",
+      headerText: "#F6F0E1",
+      headerSubText: "#D3E0CF",
+      pageBg: "#F6F0E1",
+      text: "#1F2A24",
+      mutedText: "#4A5550",
+      footerText: "#D3E0CF",
+      footerStrong: "#F6F0E1",
+      logoUrl: `${siteConfig.url}/brand/email-logo-cream-gold.png`,
+      logoWidth: 200,
+      logoHeight: 67,
+      reviewUrl: process.env.REVIEW_URL || siteConfig.reviewUrl,
+    }
+  : {
+      accent: "#c9a227",
+      accentDark: "#0f1b22",
+      stripeTop: "",
+      stripeBottom: "",
+      buttonBg: "#c9a227",
+      buttonText: "#ffffff",
+      headerText: "#ffffff",
+      headerSubText: "#eaf3f7",
+      pageBg: "#f4f6f8",
+      text: "#1f2a33",
+      mutedText: "#5a6b75",
+      footerText: "#9fb2bd",
+      footerStrong: "#ffffff",
+      logoUrl: `${siteConfig.url}/logo.svg`,
+      logoWidth: 0,
+      logoHeight: 40,
+      reviewUrl: process.env.REVIEW_URL || siteConfig.reviewUrl,
+    };
 
 function money(currency: string | null | undefined, n: number | null | undefined): string {
   if (n == null) return "";
@@ -113,17 +149,26 @@ export function renderEmail(key: EmailTemplateKey, ctx: EmailTemplateCtx): { sub
   const addr = (ctx.jobAddress ?? "").trim();
   const subject = copy.subject(ctx) + (addr ? ` — ${addr}` : "");
 
-  const html = `<!doctype html><html><body style="margin:0;padding:0;background:#f4f6f8;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8;padding:24px 0;">
+  const logoSize = BRAND.logoWidth
+    ? `width="${BRAND.logoWidth}" height="${BRAND.logoHeight}" style="width:${BRAND.logoWidth}px;height:${BRAND.logoHeight}px;display:block;border:0;"`
+    : `height="${BRAND.logoHeight}" style="height:${BRAND.logoHeight}px;max-height:${BRAND.logoHeight}px;display:block;border:0;"`;
+  const stripe = BRAND.stripeTop
+    ? `<tr><td style="height:4px;line-height:4px;font-size:0;background:${BRAND.stripeTop};">&nbsp;</td></tr>
+        <tr><td style="height:6px;line-height:6px;font-size:0;background:${BRAND.stripeBottom};">&nbsp;</td></tr>`
+    : "";
+
+  const html = `<!doctype html><html><body style="margin:0;padding:0;background:${BRAND.pageBg};">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.pageBg};padding:24px 0;">
     <tr><td align="center">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#1f2a33;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:${BRAND.text};">
         <tr>
           <td style="background:${BRAND.accent};padding:22px 28px;" align="left">
-            <img src="${BRAND.logoUrl}" alt="${escapeHtml(siteConfig.name)}" height="40" style="height:40px;max-height:40px;display:block;border:0;" />
-            <div style="color:#ffffff;font-size:18px;font-weight:bold;margin-top:8px;">${escapeHtml(siteConfig.name)}</div>
-            <div style="color:#eaf3f7;font-size:12px;margin-top:2px;">${escapeHtml(siteConfig.tagline ?? "")}</div>
+            <img src="${BRAND.logoUrl}" alt="${escapeHtml(siteConfig.name)}" ${logoSize} />
+            <div style="color:${BRAND.headerText};font-size:18px;font-weight:bold;margin-top:10px;">${escapeHtml(siteConfig.name)}</div>
+            <div style="color:${BRAND.headerSubText};font-size:12px;margin-top:2px;">${escapeHtml(siteConfig.tagline ?? "")}</div>
           </td>
         </tr>
+        ${stripe}
         <tr>
           <td style="padding:28px;">
             <p style="font-size:15px;margin:0 0 14px;">Hi ${escapeHtml(name)},</p>
@@ -131,17 +176,17 @@ export function renderEmail(key: EmailTemplateKey, ctx: EmailTemplateCtx): { sub
             ${note ? `<p style="font-size:14px;line-height:1.6;margin:0 0 14px;">${escapeHtml(note)}</p>` : ""}
             <table role="presentation" cellpadding="0" cellspacing="0" style="margin:18px 0;">
               <tr><td>
-                <a href="${escapeHtml(BRAND.reviewUrl)}" style="background:${BRAND.accent};color:#ffffff;text-decoration:none;font-size:14px;font-weight:bold;padding:11px 20px;border-radius:8px;display:inline-block;">★ Leave us a review</a>
+                <a href="${escapeHtml(BRAND.reviewUrl)}" style="background:${BRAND.buttonBg};color:${BRAND.buttonText};text-decoration:none;font-size:14px;font-weight:bold;padding:11px 20px;border-radius:8px;display:inline-block;">★ Leave us a review</a>
               </td></tr>
             </table>
-            <p style="font-size:13px;color:#5a6b75;line-height:1.6;margin:0;">${copy.reviewLine} A quick review helps our small business more than you know — thank you!</p>
+            <p style="font-size:13px;color:${BRAND.mutedText};line-height:1.6;margin:0;">${copy.reviewLine} A quick review helps our small business more than you know — thank you!</p>
             <p style="font-size:14px;line-height:1.6;margin:18px 0 0;">Warm regards,<br/>The ${escapeHtml(siteConfig.name)} team</p>
           </td>
         </tr>
         <tr>
-          <td style="background:#0f1b22;padding:18px 28px;color:#9fb2bd;font-size:12px;line-height:1.6;">
-            <strong style="color:#ffffff;">${escapeHtml(siteConfig.name)}</strong><br/>
-            ${escapeHtml(siteConfig.phone ?? "")} · <a href="mailto:${escapeHtml(siteConfig.email)}" style="color:#9fb2bd;">${escapeHtml(siteConfig.email)}</a><br/>
+          <td style="background:${BRAND.accentDark};padding:18px 28px;color:${BRAND.footerText};font-size:12px;line-height:1.6;">
+            <strong style="color:${BRAND.footerStrong};">${escapeHtml(siteConfig.name)}</strong><br/>
+            ${escapeHtml(siteConfig.phone ?? "")} · <a href="mailto:${escapeHtml(siteConfig.email)}" style="color:${BRAND.footerText};">${escapeHtml(siteConfig.email)}</a><br/>
             ${escapeHtml(siteConfig.serviceArea ?? "")}
           </td>
         </tr>
