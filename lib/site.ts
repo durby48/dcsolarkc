@@ -2,7 +2,10 @@ export const siteConfig = {
   name: "DC Solar KC",
   legalName: "DC Solar LLC",
   domain: "dcsolarkc.com",
-  url: "https://dcsolarkc.com",
+  // Vercel serves the site on www (the bare domain 308-redirects there), so
+  // canonical, sitemap, robots and email image URLs must all use www or Google
+  // treats the declared canonical as a redirect and skips indexing it.
+  url: "https://www.dcsolarkc.com",
   tagline: "Kansas City's Trusted Solar Experts",
   description:
     "DC Solar KC provides residential and commercial solar installation, plus solar panel removal and reinstallation for roofing and insurance claims across the greater Kansas City metro.",
