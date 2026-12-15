@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteConfig.url}/privacy` },
 };
 
-const EFFECTIVE_DATE = "August 23, 2026";
+const EFFECTIVE_DATE = "December 15, 2026";
 
 const sections = [
   { id: "scope", title: "1. Who we are and what this policy covers" },
@@ -304,6 +304,10 @@ export default function PrivacyPage() {
                     Google Workspace for our business email and calendar.
                   </li>
                   <li>
+                    <strong>Google Ads and Google Tag Manager</strong> — advertising measurement on our
+                    public website (see section 6).
+                  </li>
+                  <li>
                     <strong>Resend</strong> — transactional email delivery (quote confirmations, invoices,
                     password resets).
                   </li>
@@ -352,21 +356,41 @@ export default function PrivacyPage() {
               <section className="space-y-4">
                 <H2 id="cookies">6. Cookies, analytics, and tracking</H2>
                 <p>
-                  Our marketing website does not use advertising cookies, tracking pixels, or
-                  third-party analytics. The only cookies we set are <strong>strictly necessary</strong>{" "}
-                  ones used to keep you signed in to the customer portal and to protect forms from abuse.
-                  Because we do not track you across other sites, there is no cookie consent banner to
-                  dismiss, and we do not respond differently to &ldquo;Do Not Track&rdquo; signals — we
-                  simply do not track.
+                  The public pages of our website use <strong>Google Tag Manager</strong> and{" "}
+                  <strong>Google Ads</strong> to measure how well our advertising works. When you
+                  visit, Google may set or read cookies and receive your IP address, browser and
+                  device details, the pages you view, and actions such as clicking a link or starting
+                  or submitting a form. Google may use this to tell us which ads led to a visit or a
+                  quote request, and to show or limit ads. See{" "}
+                  <a
+                    href="https://policies.google.com/technologies/partner-sites"
+                    className="font-medium text-evergreen underline decoration-gold/50 underline-offset-2 hover:text-gold-dark"
+                  >
+                    how Google uses information from sites that use its services
+                  </a>
+                  .
+                </p>
+                <p>
+                  We do not load these tools on our employee sign-in or operations pages. We do not
+                  send Google the name, email address, phone number, or property address you type into
+                  our quote form for advertising.
+                </p>
+                <p>
+                  You can block or delete cookies in your browser, and manage ad personalization in{" "}
+                  <a
+                    href="https://myadcenter.google.com/"
+                    className="font-medium text-evergreen underline decoration-gold/50 underline-offset-2 hover:text-gold-dark"
+                  >
+                    Google My Ad Center
+                  </a>
+                  . The site works without advertising cookies. We also use strictly necessary cookies
+                  to keep you signed in and to protect forms from abuse. We do not currently respond to
+                  &ldquo;Do Not Track&rdquo; signals.
                 </p>
                 <p>
                   Our hosting providers keep standard server logs (IP address, request time, pages
                   requested) for security and troubleshooting; these are retained for a short period
                   and are not used to build profiles.
-                </p>
-                <p>
-                  If we add analytics in the future, we will update this policy first and use a
-                  privacy-respecting, cookieless tool wherever possible.
                 </p>
               </section>
 
@@ -460,9 +484,10 @@ export default function PrivacyPage() {
                   Residents of states with consumer privacy laws (such as California, Colorado,
                   Connecticut, Virginia, Utah, Texas, Oregon, and others) may have additional rights,
                   including the right to know, correct, delete, and opt out of the sale or sharing of
-                  personal information or targeted advertising. We do not sell or share personal
-                  information for targeted advertising, so there is nothing to opt out of; the other
-                  rights can be exercised by contacting us (section 13). We will verify your identity
+                  personal information or targeted advertising. We do not sell personal information
+                  for money. Our use of Google Ads (section 6) may count as sharing or targeted
+                  advertising under some of these laws; section 6 explains how to limit it. You can
+                  exercise any of these rights by contacting us (section 13). We will verify your identity
                   before acting on a request, respond within the time required by law, and will never
                   discriminate against you for exercising your rights. If we deny a request, you may
                   appeal by replying to our response.
