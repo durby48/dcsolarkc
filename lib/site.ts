@@ -78,11 +78,14 @@ export const allServiceAreas = [
   ...serviceAreas.kansas.map((city) => ({ city, region: "KS" })),
 ];
 
+// Root-relative so the same links work from the homepage (where "/#x" is a
+// same-page scroll) and from sub-pages like /portfolio and /privacy.
 export const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Why Solar", href: "#why-solar" },
-  { label: "Process", href: "#process" },
-  { label: "About", href: "#about" },
-  { label: "FAQs", href: "#faqs" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/#services" },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Why Solar", href: "/#why-solar" },
+  { label: "Process", href: "/#process" },
+  { label: "About", href: "/#about" },
+  { label: "FAQs", href: "/#faqs" },
+  { label: "Contact", href: "/#contact" },
 ] as const;

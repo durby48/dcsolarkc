@@ -13,7 +13,7 @@ const services = [
 // real internal link, which is what crawlers follow.
 const footerLinks = [
   ...navLinks,
-  { label: "Areas We Serve", href: "#service-area" },
+  { label: "Areas We Serve", href: "/#service-area" },
 ];
 
 export function Footer() {
@@ -49,8 +49,8 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {footerLinks.map((link) => (
                 <li key={link.href}>
-                  {/* Absolute so the links also work from /privacy and other sub-pages. */}
-                  <a href={`/${link.href}`} className="transition-colors hover:text-gold-light">
+                  {/* Root-relative hrefs, so the links also work from /privacy and other sub-pages. */}
+                  <a href={link.href} className="transition-colors hover:text-gold-light">
                     {link.label}
                   </a>
                 </li>

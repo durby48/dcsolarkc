@@ -34,11 +34,11 @@ export function Header() {
       }`}
     >
       <div className="container-px flex h-16 items-center justify-between sm:h-[4.5rem]">
-        <a href="#top" className="flex items-center" aria-label={`${siteConfig.name} home`}>
+        <a href="/#top" className="flex items-center" aria-label={`${siteConfig.name} home`}>
           <Logo priority onDark variant="wordmark" className="h-8 sm:h-9" />
         </a>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 whitespace-nowrap xl:flex" aria-label="Primary">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -58,14 +58,14 @@ export function Header() {
           >
             Employee Login
           </a>
-          <a href="#contact" className="btn-gold">
+          <a href="/#contact" className="btn-gold">
             Free Quote
           </a>
         </nav>
 
         <button
           type="button"
-          className="text-cream lg:hidden"
+          className="text-cream xl:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -75,7 +75,7 @@ export function Header() {
       </div>
 
       {/* Mobile menu */}
-      <div className={`lg:hidden ${open ? "block" : "hidden"} border-t border-cream/15 bg-evergreen`}>
+      <div className={`xl:hidden ${open ? "block" : "hidden"} border-t border-cream/15 bg-evergreen`}>
         <nav className="container-px flex flex-col gap-1 py-4" aria-label="Mobile">
           {navLinks.map((link) => (
             <a
@@ -97,7 +97,7 @@ export function Header() {
           >
             Employee Login
           </a>
-          <a href="#contact" onClick={() => setOpen(false)} className="btn-gold mt-2 w-full">
+          <a href="/#contact" onClick={() => setOpen(false)} className="btn-gold mt-2 w-full">
             Free Quote
           </a>
         </nav>
