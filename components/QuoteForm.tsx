@@ -22,6 +22,15 @@ const inputClasses =
   "w-full rounded-xl border border-hairline bg-surface px-4 py-3 text-ink placeholder-muted/70 shadow-sm outline-none transition focus:border-evergreen focus:ring-2 focus:ring-evergreen/25";
 const labelClasses = "mb-1.5 block text-sm font-medium text-ink";
 
+// Tells Google Tag Manager that a quote request was saved, so Google Ads can
+// count the lead. Event name only: the privacy policy says form details are not
+// sent to Google for advertising, so never add them here.
+function trackQuoteSubmitted() {
+  const w = window as Window & { dataLayer?: unknown[] };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ event: "quote_submitted" });
+}
+
 export function QuoteForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
@@ -73,6 +82,7 @@ export function QuoteForm() {
         return;
       }
 
+      trackQuoteSubmitted();
       setStatus("success");
       setMessage(data?.message ?? "Thanks! We'll be in touch shortly.");
       form.reset();
