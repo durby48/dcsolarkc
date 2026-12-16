@@ -5,7 +5,7 @@
 // loads there. Links between the public site and those pages are full page
 // loads (plain <a>), so the container cannot carry over from a public page.
 // Google's <noscript> iframe is left out: it could not be limited by path.
-const GTM_ID = "GTM-K7TR65CT";
+const GTM_ID = "GTM-N92SGDM8";
 
 const snippet = `(function(w,d,s,l,i){
 if(/^\\/(login|operations)(\\/|$)/.test(w.location.pathname))return;
