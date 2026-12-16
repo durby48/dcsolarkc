@@ -256,7 +256,12 @@ export function QuoteForm() {
             : "Request My Free Quote"}
       </button>
       <p className="mt-3 text-center text-xs text-muted">
-        We&apos;ll never share your information. Expect a reply within 1–2 business days.
+        We never sell your information. We share limited details with Google to measure our ads; see
+        our{" "}
+        <a href="/privacy#cookies" className="font-medium text-evergreen underline hover:text-gold-dark">
+          Privacy Policy
+        </a>
+        . Expect a reply within 1–2 business days.
       </p>
     </form>
   );

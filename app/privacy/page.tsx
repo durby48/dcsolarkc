@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: `${siteConfig.url}/privacy` },
 };
 
-const EFFECTIVE_DATE = "December 15, 2026";
+const EFFECTIVE_DATE = "December 16, 2026";
 
 const sections = [
   { id: "scope", title: "1. Who we are and what this policy covers" },
@@ -305,7 +305,8 @@ export default function PrivacyPage() {
                   </li>
                   <li>
                     <strong>Google Ads and Google Tag Manager</strong> — advertising measurement on our
-                    public website (see section 6).
+                    public website, including hashed contact details from the quote form (see section
+                    6).
                   </li>
                   <li>
                     <strong>Resend</strong> — transactional email delivery (quote confirmations, invoices,
@@ -371,9 +372,16 @@ export default function PrivacyPage() {
                   .
                 </p>
                 <p>
-                  We do not load these tools on our employee sign-in or operations pages. We do not
-                  send Google the name, email address, phone number, or property address you type into
-                  our quote form for advertising.
+                  When you use our quote form, we may also share the <strong>name, email address, and
+                  property address</strong> you enter with Google. Your name, email address, and street
+                  address are converted into a scrambled code (hashed) before they are sent; your city,
+                  state, and ZIP code may be sent as is. Google uses them to match your request to an ad
+                  you saw or clicked. We do not send Google your <strong>phone number</strong> or
+                  your text-message consent for advertising. If you would rather not have your details
+                  used this way, call or email us for a quote instead of using the form (section 13).
+                </p>
+                <p>
+                  We do not load these tools on our employee sign-in or operations pages.
                 </p>
                 <p>
                   You can block or delete cookies in your browser, and manage ad personalization in{" "}
