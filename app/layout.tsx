@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
 import "@/styles/globals.css";
 import { GoogleTagManager } from "@/components/GoogleTagManager";
+import { AttributionCapture } from "@/components/AttributionCapture";
 import { siteConfig } from "@/lib/site";
 
 const inter = Inter({
@@ -95,7 +96,10 @@ export default function RootLayout({
       <head>
         <GoogleTagManager />
       </head>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <AttributionCapture />
+        {children}
+      </body>
     </html>
   );
 }

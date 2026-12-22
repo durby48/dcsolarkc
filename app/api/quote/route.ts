@@ -3,6 +3,8 @@ import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { validateQuoteInput } from "@/lib/validation";
 import { sendNotificationEmail, escapeHtml } from "@/lib/email";
 import { rateLimit } from "@/lib/rateLimit";
+import { randomUUID } from "node:crypto";
+import { sanitizeAttribution, type LeadAttribution } from "@/lib/attribution";
 import { buildSmsConsentFields } from "@/lib/smsConsent";
 import { honeypotTripped, turnstileEnforced, verifyTurnstile } from "@/lib/turnstile";
 
@@ -74,11 +76,20 @@ export async function POST(request: Request) {
     userAgent,
   });
 
+  // Where the visitor came from (UTM tags, ad click ids). Client-supplied, so
+  // only the known keys survive, strings only, 300 characters each.
+  const attribution = sanitizeAttribution(
+    (raw as Record<string, unknown> | null)?.attribution,
+  );
+
   try {
     const supabase = getSupabaseServerClient();
+    // Our own id, so the row can be found again without needing SELECT rights
+    // on the insert itself.
+    const quoteId = randomUUID();
     const { error } = await supabase
       .from("quote_requests")
-      .insert({ ...quoteFields, ...smsConsentFields, status: "new" });
+      .insert({ id: quoteId, ...quoteFields, ...smsConsentFields, status: "new" });
 
     if (error) {
       console.error("quote insert failed", error.code ?? "unknown");
@@ -87,6 +98,8 @@ export async function POST(request: Request) {
         { status: 500 }
       );
     }
+
+    if (attribution) await attachAttribution(supabase, quoteId, attribution);
 
     const q = result.data;
     await sendNotificationEmail({
@@ -127,6 +140,46 @@ export async function POST(request: Request) {
     { ok: true, message: confirmationMessage },
     { status: 201 }
   );
+}
+
+/**
+ * Stores the visit's source on the CRM lead this quote created. The AFTER
+ * INSERT trigger quote_requests_intake has already run intake_lead and written
+ * quote_requests.lead_id, so the lead is looked up from there. Only fills an
+ * empty attribution (first touch wins when intake_lead matched an existing
+ * lead). Needs the service role key; any failure is logged and ignored, the
+ * visitor's request is already saved.
+ */
+async function attachAttribution(
+  supabase: ReturnType<typeof getSupabaseServerClient>,
+  quoteId: string,
+  attribution: LeadAttribution,
+) {
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    console.warn("lead attribution skipped: no service role key");
+    return;
+  }
+  try {
+    const { data: quote, error: readErr } = await supabase
+      .from("quote_requests")
+      .select("lead_id")
+      .eq("id", quoteId)
+      .maybeSingle();
+    if (readErr) {
+      console.error("lead attribution: quote read failed", readErr.code ?? "unknown");
+      return;
+    }
+    const leadId = quote?.lead_id;
+    if (!leadId) return; // intake skipped or failed; nothing to tag
+    const { error: updErr } = await supabase
+      .from("leads")
+      .update({ attribution })
+      .eq("id", leadId)
+      .is("attribution", null);
+    if (updErr) console.error("lead attribution: update failed", updErr.code ?? "unknown");
+  } catch (err) {
+    console.error("lead attribution failed", (err as { code?: string } | null)?.code ?? "unknown");
+  }
 }
 
 /** Lets a health check (and tests) see whether the challenge is enforced. */

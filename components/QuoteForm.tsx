@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 
 import { Turnstile, TURNSTILE_SITE_KEY } from "@/components/Turnstile";
 import { HONEYPOT_FIELD } from "@/lib/turnstile";
+import { readStoredAttribution } from "@/lib/attribution";
 
 const serviceOptions = [
   "Residential Solar Installation",
@@ -61,6 +62,9 @@ export function QuoteForm() {
       sms_consent: formData.get("sms_consent") === "on",
       [HONEYPOT_FIELD]: formData.get(HONEYPOT_FIELD),
       turnstile_token: turnstileToken,
+      // Where this visit came from (ad click id, UTM tags); stored on the CRM
+      // lead for cost-per-lead reporting. Never sent to Google.
+      attribution: readStoredAttribution(),
     };
 
     try {

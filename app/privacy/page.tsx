@@ -381,6 +381,13 @@ export default function PrivacyPage() {
                   used this way, call or email us for a quote instead of using the form (section 13).
                 </p>
                 <p>
+                  We also keep one cookie of our own, for up to 90 days, that records how you first
+                  reached our site: the ad or campaign tags in the link you followed, the page you
+                  landed on, and the website that sent you. If you request a quote, we save this with
+                  your request so we can tell which advertising brings us customers. It is not shared
+                  with Google or anyone else.
+                </p>
+                <p>
                   We do not load these tools on our employee sign-in or operations pages.
                 </p>
                 <p>

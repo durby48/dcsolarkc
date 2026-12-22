@@ -3,6 +3,8 @@
  * Mirrors the `quote_requests` table defined in the README SQL.
  */
 
+import type { LeadAttribution } from "@/lib/attribution";
+
 export type QuoteStatus = "new" | "contacted" | "quoted" | "won" | "archived";
 
 export type ServiceType =
@@ -40,6 +42,9 @@ export type QuoteRequest = {
   /** Best-effort evidence; absent when not available. */
   sms_consent_ip: string | null;
   sms_consent_user_agent: string | null;
+  /** Set by the quote_requests_intake trigger once the CRM lead exists. */
+  lead_id?: string | null;
+  intake_outcome?: string | null;
 };
 
 /** Shape submitted by the public quote form (no server-managed fields). */
@@ -366,6 +371,14 @@ export type Database = {
         Row: EmployeeRecordAudit;
         Insert: Omit<EmployeeRecordAudit, "id" | "created_at"> & { id?: string; created_at?: string };
         Update: Partial<EmployeeRecordAudit>;
+        Relationships: [];
+      };
+      /** CRM leads (owned by the app repo). The website only ever writes
+       *  `attribution`, server-side, on the lead its own quote created. */
+      leads: {
+        Row: { id: string; attribution: LeadAttribution | null };
+        Insert: never;
+        Update: { attribution?: LeadAttribution | null };
         Relationships: [];
       };
     };
